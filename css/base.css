@@ -22,8 +22,7 @@ body {
   transition: background 0.5s ease; /* Smooth theme transition */
 }
 
-/* Dark mode: swap the theme variables once here; every
-   var(--…) consumer re-themes automatically. */
+/* Dark mode colors */
 body.dark-mode {
   --theme-color: var(--theme-color-dark);
   --clipboard-bg: var(--clipboard-bg-dark);
@@ -33,6 +32,8 @@ body.dark-mode {
   --border-color: #444;
   background: var(--gradient-dark);
   color: var(--theme-color);
+  --scrollbar-thumb: #7e72d9;
+  --scrollbar-thumb-hover: #c97d91;
 }
 
 /* ============================================================

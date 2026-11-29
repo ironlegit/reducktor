@@ -1,62 +1,25 @@
 /* CSS VARIABLES SECTION */
+/* TODO: Color definition for light and dark mode is not consistent */
 :root {
   --font-mono: "Syne Mono", monospace;
   --font-pixel: "Press Start 2P", cursive;
   --transition-base: all 0.3s ease;
   --shadow-panel: 0 0 15px var(--shadow-color);
-  --theme-color: #18011f; /* Default h1 and btn color for light mode */
+  --theme-color: #18011f;
   --theme-color-dark: #f0f0f0;
-  --clipboard-bg: rgba(
-    242,
-    250,
-    247,
-    0.2
-  ); /* Semi-transparent clipboard background for light mode */
+  --clipboard-bg: rgba(242, 250, 247, 0.2);
   --clipboard-bg-readonly: rgba(242, 250, 247, 0.2);
-  --clipboard-bg-out: rgba(
-    242,
-    250,
-    247,
-    0.1
-  ); /* Semi-transparent clipboard background for light mode */
-  --shadow-color: rgba(
-    0,
-    0,
-    0,
-    0.1
-  ); /* Shadow color for elements in light mode */
+  --clipboard-bg-out: rgba(242, 250, 247, 0.1);
+  --shadow-color: rgba(0, 0, 0, 0.1);
   --border-color: #ccc; /* Border color for elements in light mode */
-  --gradient-light: linear-gradient(
-    135deg,
-    #c97d91,
-    #a070c0,
-    #7e72d9
-  ); /* Light theme gradient (pink to purple) */
-  /* --gradient-light: linear-gradient(135deg, #eb7893, #b06ac8, #7969f0); */
-  --gradient-dark: linear-gradient(
-    135deg,
-    #1a1a2e,
-    #4a1f6c
-  ); /* Dark theme gradient (dark blue to darker blue) */
-  --clipboard-bg-dark: rgba(
-    30,
-    30,
-    40,
-    0.5
-  ); /* Semi-transparent clipboard background for dark mode */
-  --clipboard-bg-dark-out: rgba(
-    30,
-    30,
-    40,
-    0.3
-  ); /* Semi-transparent clipboard background for dark mode */
-  --footer-color: rgba(0, 0, 0, 0.7); /* Footer text color for light mode */
-  --footer-color-dark: rgba(
-    255,
-    255,
-    255,
-    0.8
-  ); /* Footer text color for dark mode */
+  --gradient-light: linear-gradient(135deg, #c97d91, #a070c0, #7e72d9);
+  --gradient-dark: linear-gradient(135deg, #1a1a2e, #4a1f6c);
+  --clipboard-bg-dark: rgba(30, 30, 40, 0.5);
+  --clipboard-bg-dark-out: rgba(30, 30, 40, 0.3);
+  --footer-color: rgba(0, 0, 0, 0.7);
+  --footer-color-dark: rgba(255, 255, 255, 0.8);
   --sidebar-color: rgba(39, 36, 54, 0.98);
   --sidebar-text-color: var(--theme-color-dark);
+  --scrollbar-thumb: #a070c0;
+  --scrollbar-thumb-hover: #7e72d9;
 }

@@ -566,3 +566,51 @@ body.dark-mode #darkmode-btn .icon-moon {
     display: none;
   }
 }
+
+/* ============================================================
+   8. SCROLLBARS 
+   ============================================================ */
+
+/* baseline for Firefox */
+#clipboardIn,
+#clipboardOut,
+#redactPatterns {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* Chromium/Safari: take over with square pixel-style bars */
+@supports selector(::-webkit-scrollbar) {
+  #clipboardIn,
+  #clipboardOut,
+  #redactPatterns {
+    scrollbar-width: auto;
+    scrollbar-color: auto; /* reset, otherwise the rules below are ignored */
+  }
+
+  #clipboardIn::-webkit-scrollbar,
+  #clipboardOut::-webkit-scrollbar,
+  #redactPatterns::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  #clipboardIn::-webkit-scrollbar-thumb,
+  #clipboardOut::-webkit-scrollbar-thumb,
+  #redactPatterns::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+
+  #clipboardIn::-webkit-scrollbar-thumb:hover,
+  #clipboardOut::-webkit-scrollbar-thumb:hover,
+  #redactPatterns::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+
+  #clipboardIn::-webkit-scrollbar-track,
+  #clipboardOut::-webkit-scrollbar-track,
+  #redactPatterns::-webkit-scrollbar-track {
+    background: transparent; /* keeps the pane's own background visible */
+  }
+}
