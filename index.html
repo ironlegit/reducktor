@@ -39,13 +39,14 @@
         Visit on a desktop browser for the full experience.
       </p>
       <button id="mobileDismissBtn" class="mobile-dismiss-btn">
-        Continue anyway
+        Continue Anyway
       </button>
     </div>
     <div class="svg-container">
       <img src="assets/reducktor.svg" alt="" aria-hidden="true" />
     </div>
     <h4>A Text Redaction Tool</h4>
+
     <!-- SIDE PANEL TOGGLE -->
     <div class="toggle-container left">
       <button
@@ -74,7 +75,7 @@
 
     <!-- THREE-PANE WORKSPACE -->
     <main class="app-layout">
-      <!-- LEFT PANE: custom redaction patterns -->
+      <!-- LEFT PANE -->
       <section class="pane pane-input" aria-labelledby="inputHeading">
         <div class="clipboard-wrapper">
           <div class="wrapper-title">
@@ -100,11 +101,11 @@
         </div>
       </section>
 
-      <!-- MIDDLE PANE: thematic NLP redactors, stacked vertically -->
-      <section class="pane pane-actions" aria-labelledby="nlpHeading">
+      <!-- MIDDLE PANE -->
+      <section class="pane pane-actions" aria-labelledby="entityHeading">
         <div class="clipboard-wrapper">
           <div class="wrapper-title">
-            <span class="pane-label" id="nlpHeading">NLP Redactors</span>
+            <span class="pane-label" id="entityHeading">Entity Redactors</span>
           </div>
 
           <div class="btn-grid" role="group" aria-label="Entity redaction">
@@ -117,15 +118,15 @@
           </div>
         </div>
 
-        <div class="clipboard-wrapper" id="clipboard-wrapper-pattern">
+        <div class="clipboard-wrapper" id="clipboard-wrapper-customWords">
           <div class="wrapper-title">
-            <span class="pane-label" id="patternsHeading">Custom patterns</span>
+            <span class="pane-label" id="patternsHeading">Custom Words</span>
             <div class="clipboard-actions">
               <button
                 class="clipboardBtn"
-                id="flushPatternBtn"
-                data-tooltip="Clear custom patterns"
-                aria-label="Clear custom patterns"
+                id="flushCustomWordsBtn"
+                data-tooltip="Clear custom words"
+                aria-label="Clear custom words"
               >
                 <i class="fas fa-trash-can icon-default" aria-hidden="true"></i>
                 <i class="fa-solid fa-check icon-done" aria-hidden="true"></i>
@@ -134,11 +135,10 @@
           </div>
 
           <textarea
-            id="redactPatterns"
-            aria-label="Custom redaction patterns"
+            id="redactCustomWords"
+            aria-label="Custom word redaction"
             placeholder="One pattern per line. Append /%/word to replace instead of redact."
-          >
-          </textarea>
+          ></textarea>
 
           <div
             class="btn-grid"
@@ -146,7 +146,7 @@
             role="group"
             aria-label="Custom redaction"
           >
-            <button class="redact-btn" id="redactBtn">Redact Custom</button>
+            <button class="redact-btn" id="redactBtn">Redact Words</button>
             <button
               class="redact-btn"
               id="ignoreCaseBtn"
@@ -167,7 +167,7 @@
         </div>
       </section>
 
-      <!-- RIGHT PANE: main workspace -->
+      <!-- RIGHT PANE -->
       <section class="pane pane-output" aria-labelledby="outputHeading">
         <div class="clipboard-wrapper">
           <div class="wrapper-title">
@@ -203,10 +203,9 @@
       </section>
     </main>
 
-    <!-- Backdrop -->
+    <!-- SIDE PANEL -->
     <div class="panel-backdrop" id="panelBackdrop"></div>
 
-    <!-- SIDE PANEL -->
     <aside
       class="side-panel"
       id="sidePanel"
@@ -263,7 +262,7 @@
       <span class="footer-light">Powered by Robo [【•】◡【•】]</span>
       <span class="footer-dark">Powered by Robo [【-】◡【-】] zZz</span>
       <a
-        href="https://github.com/ironlegit/shiny-clippy"
+        href="https://github.com/ironlegit/reducktor"
         target="_blank"
         rel="noopener noreferrer"
         class="footer-github"
@@ -288,8 +287,16 @@
           />
         </svg>
       </a>
+      <a
+        href="https://github.com/ironlegit/reducktor/blob/main/PRIVACY.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-github"
+        aria-label="Privacy policy"
+        >Privacy</a
+      >
     </div>
-    <!-- Import NLP module and JS -->
+    <!-- LOCAL IMPORTS -->
     <script src="vendor/compromise.js"></script>
     <script src="vendor/compromise-dates.min.js"></script>
     <script src="js/main.js"></script>

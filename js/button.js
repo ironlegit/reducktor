@@ -1,4 +1,4 @@
-// TOGGLE DARK MODE FUNCTION
+// TOGGLE BTNS TOP CORNERS
 function toggleDarkMode() {
   const isDark = document.body.classList.toggle("dark-mode");
   document
@@ -6,7 +6,6 @@ function toggleDarkMode() {
     .setAttribute("aria-pressed", String(isDark));
 }
 
-// TOGGLE SIDE PANEL
 function togglePanel() {
   const panel = document.querySelector(".side-panel");
   const backdrop = document.querySelector(".panel-backdrop");
@@ -72,10 +71,10 @@ async function flushAllButtonAction() {
   flushInput();
 }
 
-async function flushPatternButtonAction() {
-  const btn = document.getElementById("flushPatternBtn");
+async function flushCustomWordsButtonAction() {
+  const btn = document.getElementById("flushCustomWordsBtn");
   showFeedback(btn);
-  flushPattern();
+  flushCustomWords();
 }
 
 // COPY-PASTE BUTTON
@@ -171,8 +170,8 @@ document
   .getElementById("flushAllBtn")
   .addEventListener("click", flushAllButtonAction);
 document
-  .getElementById("flushPatternBtn")
-  .addEventListener("click", flushPatternButtonAction);
+  .getElementById("flushCustomWordsBtn")
+  .addEventListener("click", flushCustomWordsButtonAction);
 document
   .getElementById("copyBtn")
   .addEventListener("click", copyClipboardContent);
@@ -180,7 +179,7 @@ document
 // DEMO BUTTON
 document.getElementById("demoBtn").addEventListener("click", () => {
   document.getElementById("clipboardIn").value = DEMO_TEXT;
-  document.getElementById("redactPatterns").value = DEMO_PATTERNS;
+  document.getElementById("redactCustomWords").value = DEMO_PATTERNS;
 });
 
 // REDACTION RADIO PILL FOR PLACEHOLDER
