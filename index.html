@@ -74,7 +74,7 @@
 
     <!-- THREE-PANE WORKSPACE -->
     <main class="app-layout">
-      <!-- LEFT PANE: custom redaction patterns -->
+      <!-- LEFT PANE: custom word redaction -->
       <section class="pane pane-input" aria-labelledby="inputHeading">
         <div class="clipboard-wrapper">
           <div class="wrapper-title">
@@ -100,11 +100,11 @@
         </div>
       </section>
 
-      <!-- MIDDLE PANE: thematic NLP redactors, stacked vertically -->
-      <section class="pane pane-actions" aria-labelledby="nlpHeading">
+      <!-- MIDDLE PANE: entity redactors, stacked vertically -->
+      <section class="pane pane-actions" aria-labelledby="entityHeading">
         <div class="clipboard-wrapper">
           <div class="wrapper-title">
-            <span class="pane-label" id="nlpHeading">NLP Redactors</span>
+            <span class="pane-label" id="entityHeading">Entity Redactors</span>
           </div>
 
           <div class="btn-grid" role="group" aria-label="Entity redaction">
@@ -117,15 +117,15 @@
           </div>
         </div>
 
-        <div class="clipboard-wrapper" id="clipboard-wrapper-pattern">
+        <div class="clipboard-wrapper" id="clipboard-wrapper-customWords">
           <div class="wrapper-title">
-            <span class="pane-label" id="patternsHeading">Custom patterns</span>
+            <span class="pane-label" id="patternsHeading">Custom Words</span>
             <div class="clipboard-actions">
               <button
                 class="clipboardBtn"
-                id="flushPatternBtn"
-                data-tooltip="Clear custom patterns"
-                aria-label="Clear custom patterns"
+                id="flushCustomWordsBtn"
+                data-tooltip="Clear custom words"
+                aria-label="Clear custom words"
               >
                 <i class="fas fa-trash-can icon-default" aria-hidden="true"></i>
                 <i class="fa-solid fa-check icon-done" aria-hidden="true"></i>
@@ -263,7 +263,7 @@
       <span class="footer-light">Powered by Robo [【•】◡【•】]</span>
       <span class="footer-dark">Powered by Robo [【-】◡【-】] zZz</span>
       <a
-        href="https://github.com/ironlegit/shiny-clippy"
+        href="https://github.com/ironlegit/reducktor"
         target="_blank"
         rel="noopener noreferrer"
         class="footer-github"
@@ -288,6 +288,14 @@
           />
         </svg>
       </a>
+      <a
+        href="https://github.com/ironlegit/reducktor/blob/main/PRIVACY.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-github"
+        aria-label="Privacy policy"
+        >Privacy</a
+      >
     </div>
     <!-- Import NLP module and JS -->
     <script src="vendor/compromise.js"></script>

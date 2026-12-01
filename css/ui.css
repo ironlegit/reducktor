@@ -90,7 +90,7 @@
   flex: none;
 }
 
-#clipboard-wrapper-pattern {
+#clipboard-wrapper-entity {
   flex: 1 1 auto;
 }
 
@@ -165,7 +165,7 @@
   font-style: italic;
 }
 
-#nlpHeading {
+#entityHeading {
   margin: 8px 8px;
 }
 

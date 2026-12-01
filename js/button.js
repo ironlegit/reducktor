@@ -72,10 +72,10 @@ async function flushAllButtonAction() {
   flushInput();
 }
 
-async function flushPatternButtonAction() {
-  const btn = document.getElementById("flushPatternBtn");
+async function flushCustomWordsButtonAction() {
+  const btn = document.getElementById("flushCustomWordsBtn");
   showFeedback(btn);
-  flushPattern();
+  flushCustomWords();
 }
 
 // COPY-PASTE BUTTON
@@ -171,8 +171,8 @@ document
   .getElementById("flushAllBtn")
   .addEventListener("click", flushAllButtonAction);
 document
-  .getElementById("flushPatternBtn")
-  .addEventListener("click", flushPatternButtonAction);
+  .getElementById("flushCustomWordsBtn")
+  .addEventListener("click", flushCustomWordsButtonAction);
 document
   .getElementById("copyBtn")
   .addEventListener("click", copyClipboardContent);

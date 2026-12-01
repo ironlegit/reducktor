@@ -5,7 +5,7 @@ function flushOutput() {
 function flushInput() {
   document.getElementById("clipboardIn").value = "";
 }
-function flushPattern() {
+function flushCustomWords() {
   document.getElementById("redactPatterns").value = "";
 }
 
