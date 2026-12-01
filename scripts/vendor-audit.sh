@@ -16,6 +16,18 @@ cp node_modules/compromise/builds/compromise.js "${VENDOR_DIR}/compromise.js"
 cp node_modules/compromise-dates/builds/compromise-dates.min.js \
   "${VENDOR_DIR}/compromise-dates.min.js"
 
+echo "==> Copying license sidecars from the same pinned packages"
+cp node_modules/compromise/LICENSE "${VENDOR_DIR}/compromise-LICENSE.txt"
+cp node_modules/compromise-dates/LICENSE "${VENDOR_DIR}/compromise-dates-LICENSE.txt"
+
+# A dependency bump could swap in a non-MIT license, fail loudly if that occurs
+for lic in "${VENDOR_DIR}/compromise-LICENSE.txt" "${VENDOR_DIR}/compromise-dates-LICENSE.txt"; do
+  grep -q "MIT License" "${lic}" || {
+    echo "FAIL: ${lic} is not MIT — review dependency licensing manually."
+    exit 1
+  }
+done
+
 echo "==> Auditing shipped builds for exfiltration sinks"
 fail=0
 for sink in "${SINKS[@]}"; do
