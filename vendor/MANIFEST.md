@@ -2,9 +2,9 @@
 
 Generated from package-lock.json via `npm ci` (integrity-verified).
 
-## compromise v14.19.0
+## compromise v14.20.0
 - file: vendor/compromise.js ← node_modules/compromise/builds/compromise.js
-- sha256: 33d1d343d13b82b27c29ef0d2208876ae94bcd888667fdfa51433847b0161b41
+- sha256: 8de95eb9cf0759e896af0f30cc535a9a34dd5af726aa4ae76925df8633cfa974
 
 ## compromise-dates v3.10.0
 - file: vendor/compromise-dates.min.js ← node_modules/compromise-dates/builds/compromise-dates.min.js
