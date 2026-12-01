@@ -78,8 +78,6 @@ To keep redaction fast and the attack surface small, the word box is capped at 5
 | Multiple replacement separators | `Peter /%/ Reuben /%/ Günther`             | `Peter called`                           | `Reuben /%/ Günther called`: Additional separators stay literal by design. No double swapping.                   |
 | Missing replacement             | `Peter /%/`                                | `Peter called`                           | `█████ called`: A missing replacement is treated like a plain entry. Like any plain entry, it has no inverse.    |
 
-## Modifiers
-
 ### Reverse mode
 
 > [!NOTE]
