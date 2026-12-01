@@ -39,13 +39,14 @@
         Visit on a desktop browser for the full experience.
       </p>
       <button id="mobileDismissBtn" class="mobile-dismiss-btn">
-        Continue anyway
+        Continue Anyway
       </button>
     </div>
     <div class="svg-container">
       <img src="assets/reducktor.svg" alt="" aria-hidden="true" />
     </div>
     <h4>A Text Redaction Tool</h4>
+
     <!-- SIDE PANEL TOGGLE -->
     <div class="toggle-container left">
       <button
@@ -74,7 +75,7 @@
 
     <!-- THREE-PANE WORKSPACE -->
     <main class="app-layout">
-      <!-- LEFT PANE: custom word redaction -->
+      <!-- LEFT PANE -->
       <section class="pane pane-input" aria-labelledby="inputHeading">
         <div class="clipboard-wrapper">
           <div class="wrapper-title">
@@ -100,7 +101,7 @@
         </div>
       </section>
 
-      <!-- MIDDLE PANE: entity redactors, stacked vertically -->
+      <!-- MIDDLE PANE -->
       <section class="pane pane-actions" aria-labelledby="entityHeading">
         <div class="clipboard-wrapper">
           <div class="wrapper-title">
@@ -166,7 +167,7 @@
         </div>
       </section>
 
-      <!-- RIGHT PANE: main workspace -->
+      <!-- RIGHT PANE -->
       <section class="pane pane-output" aria-labelledby="outputHeading">
         <div class="clipboard-wrapper">
           <div class="wrapper-title">
@@ -202,10 +203,9 @@
       </section>
     </main>
 
-    <!-- Backdrop -->
+    <!-- SIDE PANEL -->
     <div class="panel-backdrop" id="panelBackdrop"></div>
 
-    <!-- SIDE PANEL -->
     <aside
       class="side-panel"
       id="sidePanel"
@@ -296,7 +296,7 @@
         >Privacy</a
       >
     </div>
-    <!-- Import NLP module and JS -->
+    <!-- LOCAL IMPORTS -->
     <script src="vendor/compromise.js"></script>
     <script src="vendor/compromise-dates.min.js"></script>
     <script src="js/main.js"></script>

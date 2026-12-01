@@ -1,13 +1,12 @@
 /* ============================================================
-   1. THREE-PANE APP SHELL
-   Left: custom patterns | Middle: redactor buttons | Right: workspace
+   THREE-PANE APP SHELL
    ============================================================ */
 
 .app-layout {
   display: flex;
   gap: 16px;
-  flex: 1 1 auto; /* fills the body column between header and footer */
-  min-height: 0; /* lets children shrink instead of overflowing body */
+  flex: 1 1 auto; /* fills body column between header and footer */
+  min-height: 0; /* children shrink instead of overflowing body */
   width: 100%;
   max-width: 2200px;
   margin: 24px auto 0;
@@ -69,7 +68,7 @@
 }
 
 /* ============================================================
-   2. TEXT PANES 
+   TEXT PANES 
    ============================================================ */
 
 .clipboard-wrapper {
@@ -138,8 +137,6 @@
   display: block;
 }
 
-/* The two main clipboards fill the workspace; the patterns field
-   fills the left rail (its pane stretches it). */
 #clipboardIn,
 #clipboardOut {
   flex: 1;
@@ -170,7 +167,7 @@
 }
 
 /* ============================================================
-   3. BUTTONS (NOT IN TEXT PANE)
+   BUTTONS (NOT IN TEXT PANE)
    ============================================================ */
 
 .btn-grid {
@@ -245,7 +242,7 @@
   box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* BUTTON STYLES IN DARK MODE */
+/* Btn Styles Dark Mode */
 body.dark-mode .toggle-btn,
 body.dark-mode .redact-btn {
   background: #f0f0f0;
@@ -263,7 +260,7 @@ body.dark-mode #darkmode-btn .icon-moon {
   display: none;
 }
 
-/* Flush / copy icon-swap feedback (driven by .is-done in button.js) */
+/* Flush / copy icon-swap feedback (see button.js) */
 .icon-done {
   display: none;
 }
@@ -275,7 +272,7 @@ body.dark-mode #darkmode-btn .icon-moon {
 }
 
 /* ============================================================
-   4. TOOLTIPS
+   TOOLTIPS
    ============================================================ */
 
 [data-tooltip] {
@@ -320,7 +317,7 @@ body.dark-mode #darkmode-btn .icon-moon {
 }
 
 /* ============================================================
-   5. SIDE PANEL
+   SIDE PANEL
    ============================================================ */
 
 .side-panel {
@@ -448,7 +445,7 @@ body.dark-mode #darkmode-btn .icon-moon {
   box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.35);
 }
 
-/* Keyboard focus ring — only for keyboard users, not mouse clicks */
+/* Keyboard focus ring (only for keyboard users, not clicks) */
 .pill-group input:focus-visible + .pill {
   outline: 2px solid currentColor;
   outline-offset: 2px;
@@ -476,7 +473,7 @@ body.dark-mode #darkmode-btn .icon-moon {
    7. MOBILE VIEWPORT 
    ============================================================ */
 
-/* NARROW WINDOWS: collapse the three panes into a stacked flow */
+/* Narrow Windows/Screens: collapse the panes into stackde */
 @media (max-width: 1200px) {
   .app-layout {
     flex-direction: column;
@@ -501,7 +498,7 @@ body.dark-mode #darkmode-btn .icon-moon {
   }
 }
 
-/* MOBILE BLOCK */
+/* Mobile block */
 .mobile-block {
   display: none;
 }

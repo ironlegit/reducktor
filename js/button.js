@@ -1,4 +1,4 @@
-// TOGGLE DARK MODE FUNCTION
+// TOGGLE BTNS TOP CORNERS
 function toggleDarkMode() {
   const isDark = document.body.classList.toggle("dark-mode");
   document
@@ -6,7 +6,6 @@ function toggleDarkMode() {
     .setAttribute("aria-pressed", String(isDark));
 }
 
-// TOGGLE SIDE PANEL
 function togglePanel() {
   const panel = document.querySelector(".side-panel");
   const backdrop = document.querySelector(".panel-backdrop");
