@@ -2,9 +2,9 @@
 
 Last updated: 2026-11-30
 
-**Short version: Re🦆tor is a browser-only web app. The text you paste, the patterns you write, and the redacted output exist only inside your browser's memory. There is no backend, no database, no analytics, so nothing is ever sent to, stored by, or visible to anyone else. Your data stays in your custody the entire time.**
+**TL;DR: Re🦆tor is a browser-only web app. The text you paste, the patterns you write, and the redacted output exist only inside your browser's memory. There is no backend, no database, no analytics, so nothing is ever sent to, stored by, or visible to anyone else. Your data stays in your browser the entire time.**
 
-This document explains exactly what the app does (and does not do) with your data. Every claim below is verifiable by you, in a few minutes, without trusting anyone.
+This document explains exactly what the app does (and does not do) with your data. Every claim below is verifiable by you.
 
 ## Who runs this app
 
@@ -12,7 +12,7 @@ Re🦆tor is an independent, open-source project maintained by [@ironlegit](http
 
 ## What is collected
 
-Nothing.
+**Nothing.**
 
 - There are no analytics, no telemetry, no error-reporting hooks, no cookies, and no login. The app ships no code path that counts, aggregates, or reports usage. There is no server to report to.
 - The app never writes to `localStorage`, `sessionStorage`, `IndexedDB`, or cookies. Your text, your patterns, and the redacted result live only in the page's memory and vanish the moment you close or reload the tab. Reloading the app resets it to a clean state.
@@ -22,11 +22,11 @@ Two technical guarantees stand behind this:
 - The page's Content-Security-Policy contains `connect-src 'none'`: the browser refuses any scripted network request (fetch, XHR, WebSocket, beacon) the page could try to make.
 - Redaction runs entirely client-side, on NLP models served from local vendored files, so running every redactor on the most sensitive text you have sends zero bytes.
 
-As with any website, loading the page in the first place means your browser downloads the app's files from the static host (GitHub Pages). That request, and whatever the host's own logging policy covers, belongs to GitHub Pages, but nothing you enter into the app is part of it, because nothing you enter is ever submitted.
+> When using the publicly accessible version of Reducktor: As with any website, loading the page in the first place means your browser downloads the app's files from the static host (GitHub Pages). That request, and whatever the host's own logging policy covers, belongs to GitHub Pages, but nothing you enter into the app is part of it, because nothing you enter is ever submitted.
 
 ## Third parties
 
-None.
+**None.**
 
 - No analytics, advertising, or tracking providers of any kind.
 - Fonts ([Syne Mono](https://fonts.google.com/specimen/Syne+Mono) and [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P)) and Font Awesome Free icons are self-hosted from `assets/`; nothing loads from a font or icon CDN.
@@ -36,6 +36,7 @@ None.
 ## How to verify this yourself
 
 - **Read the CSP.** `index.html` ships its Content-Security-Policy as an inline meta tag, the first element in `<head>`: `default-src 'none'`, `script-src 'self'`, `style-src 'self'`, `font-src 'self'`, `img-src 'self' data:`, `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`. No `unsafe-inline`, no `unsafe-eval`, no external origins.
+
 - **Watch the Network tab.** Open the app, open DevTools &rarr; Network, clear the log, then paste in text and run every redactor. No requests appear.
 
 - **Run the vendor audit.** [scripts/vendor-audit.sh](scripts/vendor-audit.sh) reinstalls dependencies from the lockfile, regenerates `vendor/`, and greps the build output for exfiltration sinks (`fetch`, `XMLHttpRequest`, `sendBeacon`, and friends). It runs in CI on every change to the dependency or vendor files:
