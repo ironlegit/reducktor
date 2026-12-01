@@ -15,32 +15,56 @@
 Need to send logs to support, but not sure the API key is buried in there? Debugging with an LLM, but not keen on leaking every path, token and secret on your machine?
 
 <div align="center">
-<kbd>Paste in</kbd> &rarr; <kbd>Redact</kbd> → <kbd>Copy out</kbd>
+
+### Paste → Redact → Copy
+
 </div>
 
 # Features
 
-- **Custom Redactor**: Enter custom strings to remove or replace sensitive information from your text.
-- **Thematic Redactors**: Use thematic redaction options (based on [Compromise](https://github.com/spencermountain/compromise)) to remove sensitive information from your text.
+- **Entity Redactors:** One click redacts a whole category: _names_, _dates_, _phone numbers_, _emails_, _places_, and _organizations_.
+- **Custom Words:** Redact or replace the literal words and phrases you specify.
 
-## How to use
+# How to use
 
-Enter the text you want to redact in the top text field. Choose from the `Thematic NLP Redactors` or add your own patterns (one per line) in the lower text field. The redacted output appears in the read-only `Redacted` tab; your input stays untouched under `Original. Click the trash icon to clear the redacted output, e.g. after editing the original.
+1. Paste your text into the **Original** pane.
+2. Choose what to scrub:
+   - **Entity Redactors:** Click _Names_, _Dates_, _Phones_, _Emails_,
+     _Places_, or _Orgs_ to redact a whole category at once.
+   - **Custom Words**: Type your own words or phrases, one per line, and
+     click **Redact Words**.
+3. The result appears in the read-only **Redacted** pane. Your original is
+   never modified.
+4. Click the copy icon to copy the result. The trash icons clear the
+   original, the word list, or the output.
 
-## Thematic NLP
+> Try it without pasting anything sensitive: open the settings panel (top
+> left), and under **Demo mode** click **Load Example**. The same panel sets
+> the placeholder style (**Block** `█████` or **Labelled** `[REDACTED-DATE]`).
 
-Use the buttons to replace patterns from the predefined categories (e.g. emails, places, and names) with functionalities from the compromise NLP library. The names category mostly covers Anglophone names.
+## Entity Redactors
 
-There are no API calls, the NLP library is vendored locally and runs client-side.
+Each button redacts one category of sensitive data, detected by the [Compromise](https://github.com/spencermountain/compromise) NLP library. The library is vendored and runs entirely in your browser, there are no API calls.
 
-## Custom word patterns
+- **Names:** first and last names. Coverage is best for Anglophone names.
+- **Dates:** numeric dates like `2026-11-24` or `11/24/2026`. Ordinals (`23rd September`), weekdays (`Monday`), and month names on their own (`September`) are not covered.
+- **Phones:** phone numbers (regex-based).
+- **Emails:** email addresses.
+- **Places:** countries, cities, and regions.
+- **Orgs:** organizations and company names.
 
-Write one pattern per line in the pattern box; each line is redacted wherever
-it appears in the text, using your selected placeholder style.
+## Custom Words
+
+The word box takes one word or phrase per line. Each entry is redacted wherever it appears in the text, using your selected placeholder style.
 
 To replace a word with a specific word instead of the placeholder, write `target /%/ replacement`. For example, `Peter /%/ Reuben` turns every "Peter" in the text into "Reuben".
 
-> Note: Spaces around `/%/` are optional. `Peter/%/Reuben` works the same.
+> [!NOTE]
+> Spaces around `/%/` are optional: `Peter/%/Reuben` works the same.
+
+Entries are matched literally, never as regular expressions: `C++` matches `C++`, not "one or more Cs". Matching is whole-words only, see the [edge cases](#edge-cases) below.
+
+The word box is capped at 500 entries of 200 characters each, and the input at 500 KB.
 
 ### Edge cases
 
@@ -51,22 +75,28 @@ To replace a word with a specific word instead of the placeholder, write `target
 | Last pair wins   | `Peter /%/ Reuben` and `Peter /%/ Günther` | `Peter called.`                          | `Günther called.`: When two pairs share a target, the last line is applied                                       |
 | Word boundaries  | `Peter`                                    | `Peter, #Peter, Peter! … 1Peter, aPeter` | `█████, #█████, █████! … 1Peter, aPeter`: Letters and digits count as word characters, punctuation and `#` don't |
 
+## Modifiers
+
 ### Reverse mode
 
-Swaps targets and replacements: "Peter `/%/` Ruben" turns "Ruben" back into "Peter".
-Plain patterns without `/%/` are ignored in reverse mode. If two patterns map to the same replacement word, the last pair wins, hence choose unique replacements.
+### Reverse mode
 
-## Privacy
+> [!NOTE]
+> Reverse mode only affects `/%/` replacements; plain redacted words have no inverse. If two entries map to the same replacement word, the last pair wins, hence choose unique replacements.
 
-All patterns and replacements stay in your browser: nothing is stored, logged, or sent anywhere.
+Swaps targets and replacements: `Peter /%/ Reuben` turns every "Reuben" in the text back into "Peter". Plain entries without `/%/` are ignored in reverse mode.
 
-Verify it yourself: open DevTools &rarr; Network tab, run a redaction. No requests should be made by the app during that action. This is enforced by Content-Security-Policy (CSP).
+### Ignore Case
 
-> Note: This site’s CSP cannot disable or control browser extensions installed by users. Extensions may still access or modify page content depending on their permissions.
+Switch on to match your custom words regardless of upper or lower case. Applies only to the word box, not to the entity redactors.
+
+# Privacy
+
+All patterns and replacements stay in your browser: nothing is stored, logged, or sent anywhere. See [PRIVACY.md](PRIVACY.md) for the full policy and how to verify it yourself.
 
 # Dependencies
 
-The thematic redactors rely on the JS modules `compromise` and `compromise-dates`.
+The entity redactors mostly rely on the JS modules `compromise` and `compromise-dates`.
 Fixed versions are pinned in `package-lock.json` and vendored locally under `/vendor`.
 See `vendor/MANIFEST.md` for exact versions and sources.
 
@@ -89,21 +119,16 @@ vendor pinned builds of compromise and compromise-dates are stored in `vendor/`.
 3. Commit and push them to the same branch:
 4. Wait for CI to go green, then merge the PR.
 
-**If Dependabot rebases the PR afterwards and it goes red again:**
-just repeat steps 1–3.
-
 # Installation and Use
 
-From root folder run one of the following to start a local development server:
+From the root folder, start a local development server with one of the following, then open the URL in your browser:
 
-- `npx serve`
-- `python -m http.server 8000`
-
-Open localhost in browser.
+- `npx serve` serves at <http://localhost:3000>
+- `python -m http.server 8000` serves at <http://localhost:8000>
 
 # Credits
 
-All fonts and icons are self-hosted; nothing is loaded from third-party servers.
+All fonts and icons are self-hosted, nothing is loaded from third-party servers.
 
 - **[Syne Mono](https://fonts.google.com/specimen/Syne+Mono)** originally designed
   in 2017 by Bonjour Monde (Lucas Descroix) for the Art Center "Synesthésie",
