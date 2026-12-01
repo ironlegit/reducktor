@@ -120,7 +120,7 @@
 /* Shared clipboard field styles */
 #clipboardIn,
 #clipboardOut,
-#redactPatterns {
+#redactCustomWords {
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.5;
@@ -152,7 +152,7 @@
   cursor: default;
 }
 
-#redactPatterns {
+#redactCustomWords {
   flex: 1 1 auto;
   min-height: 120px; /* don't collapse on short viewports */
 }
@@ -160,7 +160,7 @@
 /* Placeholder text in text fields */
 #clipboardIn::placeholder,
 #clipboardOut::placeholder,
-#redactPatterns::placeholder {
+#redactCustomWords::placeholder {
   color: #666;
   font-style: italic;
 }
@@ -468,7 +468,7 @@ body.dark-mode #darkmode-btn .icon-moon {
 /* outline:none above removes all focus feedback from the contenteditable
    fields; give keyboard users a visible focus indicator back. */
 #clipboardIn:focus-visible,
-#redactPatterns:focus-visible {
+#redactCustomWords:focus-visible {
   box-shadow: 0 0 0 2px var(--theme-color);
 }
 
@@ -554,7 +554,7 @@ body.dark-mode #darkmode-btn .icon-moon {
 
   #clipboardIn,
   #clipboardOut,
-  #redactPatterns {
+  #redactCustomWords {
     font-size: 16px;
   }
 }

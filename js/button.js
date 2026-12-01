@@ -180,7 +180,7 @@ document
 // DEMO BUTTON
 document.getElementById("demoBtn").addEventListener("click", () => {
   document.getElementById("clipboardIn").value = DEMO_TEXT;
-  document.getElementById("redactPatterns").value = DEMO_PATTERNS;
+  document.getElementById("redactCustomWords").value = DEMO_PATTERNS;
 });
 
 // REDACTION RADIO PILL FOR PLACEHOLDER

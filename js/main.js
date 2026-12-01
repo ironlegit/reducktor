@@ -6,7 +6,7 @@ function flushInput() {
   document.getElementById("clipboardIn").value = "";
 }
 function flushCustomWords() {
-  document.getElementById("redactPatterns").value = "";
+  document.getElementById("redactCustomWords").value = "";
 }
 
 // REDACTION FUNCTIONS
@@ -256,7 +256,7 @@ function applyPatterns(
 }
 
 async function redactText({ reversed = false, ignoreCase = false } = {}) {
-  const el = document.getElementById("redactPatterns");
+  const el = document.getElementById("redactCustomWords");
   const patterns = buildPatternMap(el.value.split("\n"), reversed);
 
   try {
