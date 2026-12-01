@@ -3,6 +3,6 @@
   "private": true,
   "devDependencies": {
     "compromise": "14.20.0",
-    "compromise-dates": "3.10.0"
+    "compromise-dates": "3.12.0"
   }
 }
