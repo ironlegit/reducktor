@@ -69,23 +69,24 @@ To keep redaction fast and the attack surface small, the word box is capped at 5
 
 ### Edge cases
 
-| Case             | Entries in the box                        | Text                                     | Result                                                                                                           |
-| ---------------- | ------------------------------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Substring safety | `Peter`                                    | `Peterson met Peter.`                    | `Peterson met █████.`: Entries match whole words only, never inside longer words                                |
-| Pair beats plain | `Peter /%/ Reuben` and `Peter`             | `Peter called.`                          | `Reuben called.`: `/%/` pairs always take precedence over plain patterns, regardless of line order               |
-| Last pair wins   | `Peter /%/ Reuben` and `Peter /%/ Günther` | `Peter called.`                          | `Günther called.`: When two pairs share a target, the last line is applied                                       |
-| Word boundaries  | `Peter`                                    | `Peter, #Peter, Peter! … 1Peter, aPeter` | `█████, #█████, █████! … 1Peter, aPeter`: Letters and digits count as word characters, punctuation and `#` don't |
-| Multiple replacement separators  | `Peter /%/ Reuben /%/ Günther` | `Peter called` | `Reuben /%/ Günther called`: Additional separators stay literal by design. No double swapping. |
-| Missing replacement  | `Peter /%/` | `Peter called` | `█████ called`: A missing replacement is treated like a plain entry. Like any plain entry, it has no inverse. |
+| Case                            | Entries in the box                         | Text                                     | Result                                                                                                           |
+| ------------------------------- | ------------------------------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Substring safety                | `Peter`                                    | `Peterson met Peter.`                    | `Peterson met █████.`: Entries match whole words only, never inside longer words                                 |
+| Pair beats plain                | `Peter /%/ Reuben` and `Peter`             | `Peter called.`                          | `Reuben called.`: `/%/` pairs always take precedence over plain patterns, regardless of line order               |
+| Last pair wins                  | `Peter /%/ Reuben` and `Peter /%/ Günther` | `Peter called.`                          | `Günther called.`: When two pairs share a target, the last line is applied                                       |
+| Word boundaries                 | `Peter`                                    | `Peter, #Peter, Peter! … 1Peter, aPeter` | `█████, #█████, █████! … 1Peter, aPeter`: Letters and digits count as word characters, punctuation and `#` don't |
+| Multiple replacement separators | `Peter /%/ Reuben /%/ Günther`             | `Peter called`                           | `Reuben /%/ Günther called`: Additional separators stay literal by design. No double swapping.                   |
+| Missing replacement             | `Peter /%/`                                | `Peter called`                           | `█████ called`: A missing replacement is treated like a plain entry. Like any plain entry, it has no inverse.    |
 
 ## Modifiers
 
 ### Reverse mode
 
 > [!NOTE]
-> * Reverse mode only affects `/%/` replacements
-> * Plain redacted words have no inverse, information is lost.
-> * If two entries map to the same replacement word, the last pair wins, hence choose unique replacements.
+>
+> - Reverse mode only affects `/%/` replacements
+> - Plain redacted words have no inverse, information is lost.
+> - If two entries map to the same replacement word, the last pair wins, hence choose unique replacements.
 
 Swaps targets and replacements: `Peter /%/ Reuben` turns every "Reuben" in the text back into "Peter". Plain entries without `/%/` are ignored in reverse mode.
 
