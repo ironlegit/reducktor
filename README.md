@@ -4,14 +4,14 @@
 
 <p align="center">
   <a href="https://github.com/ironlegit/reducktor/tags"><img alt="Version" src="https://img.shields.io/github/v/tag/ironlegit/reducktor?filter=v*"></a>
-<a href="https://github.com/ironlegit/reducktor/actions/workflows/vendor-audit.yml"><img alt="Vendor audit" src="https://github.com/ironlegit/reducktor/actions/workflows/vendor-audit.yml/badge.svg"></a>
-<a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Quality Gate Status" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=alert_status"></a>
-<a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Maintainability Rating" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=sqale_rating"></a>
-<a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Security Rating" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=security_rating"></a>
-<a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Bugs" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=bugs"></a>
+  <a href="https://github.com/ironlegit/reducktor/actions/workflows/vendor-audit.yml"><img alt="Vendor audit" src="https://github.com/ironlegit/reducktor/actions/workflows/vendor-audit.yml/badge.svg"></a>
+  <a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Quality Gate Status" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=alert_status"></a>
+  <a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Maintainability Rating" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=sqale_rating"></a>
+  <a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Security Rating" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=security_rating"></a>
+  <a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Bugs" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=bugs"></a>
 </p>
 
-**Re🦆tor** is a small privacy-first web-app that scrubs sensitive information from text before you share it.
+**Re🦆tor** is a small privacy-first web app that scrubs sensitive information from text before you share it.
 
 Need to send logs to support, but not sure the API key is buried in there? Debugging with an LLM, but not keen on leaking every path, token and secret on your machine?
 
@@ -32,12 +32,12 @@ Need to send logs to support, but not sure the API key is buried in there? Debug
 2. Choose what to scrub:
    - **Entity Redactors:** Click _Names_, _Dates_, _Phones_, _Emails_,
      _Places_, or _Orgs_ to redact a whole category at once.
-   - **Custom Words**: Type your own words or phrases, one per line, and
+   - **Custom Words:** Type your own words or phrases, one per line, and
      click **Redact Words**.
 3. The result appears in the read-only **Redacted** pane. Your original is
    never modified.
 4. Click the copy icon to copy the result. The trash icons clear the
-   original, the word list, or the output.
+   original, the word box, or the output.
 
 > Try it without pasting anything sensitive: open the settings panel (top
 > left), and under **Demo mode** click **Load Example**. The same panel sets
@@ -45,7 +45,7 @@ Need to send logs to support, but not sure the API key is buried in there? Debug
 
 ## Entity Redactors
 
-Each button redacts one category of sensitive data, detected by the [Compromise](https://github.com/spencermountain/compromise) NLP library. The library is vendored and runs entirely in your browser, there are no API calls.
+Each button redacts one category of sensitive data, detected by the [Compromise](https://github.com/spencermountain/compromise) NLP library. The library is vendored and runs entirely in your browser. There are no API calls.
 
 - **Names:** first and last names. Coverage is best for Anglophone names.
 - **Dates:** numeric dates like `2026-11-24` or `11/24/2026`. Ordinals (`23rd September`), weekdays (`Monday`), and month names on their own (`September`) are not covered.
@@ -63,27 +63,29 @@ To replace a word with a specific word instead of the placeholder, write `target
 > [!NOTE]
 > Spaces around `/%/` are optional: `Peter/%/Reuben` works the same.
 
-Entries are matched literally, never as regular expressions: `C++` matches `C++`, not "one or more Cs". Matching is whole-words only, see the [edge cases](#edge-cases) below.
+Entries are matched literally, never as regular expressions: `C++` matches `C++`. Matching is whole-words only, see the [edge cases](#edge-cases) below.
 
-The word box is capped at 500 entries of 200 characters each, and the input at 500 KB.
+To keep redaction fast and the attack surface small, the word box is capped at 500 entries of 200 characters each and the input is capped at 500 KB.
 
 ### Edge cases
 
-| Case             | Patterns in the box                        | Text                                     | Result                                                                                                           |
+| Case             | Entries in the box                        | Text                                     | Result                                                                                                           |
 | ---------------- | ------------------------------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Substring safety | `Peter`                                    | `Peterson met Peter.`                    | `Peterson met █████.`: Patterns match whole words only, never inside longer words                                |
+| Substring safety | `Peter`                                    | `Peterson met Peter.`                    | `Peterson met █████.`: Entries match whole words only, never inside longer words                                |
 | Pair beats plain | `Peter /%/ Reuben` and `Peter`             | `Peter called.`                          | `Reuben called.`: `/%/` pairs always take precedence over plain patterns, regardless of line order               |
 | Last pair wins   | `Peter /%/ Reuben` and `Peter /%/ Günther` | `Peter called.`                          | `Günther called.`: When two pairs share a target, the last line is applied                                       |
 | Word boundaries  | `Peter`                                    | `Peter, #Peter, Peter! … 1Peter, aPeter` | `█████, #█████, █████! … 1Peter, aPeter`: Letters and digits count as word characters, punctuation and `#` don't |
+| Multiple replacement separators  | `Peter /%/ Reuben /%/ Günther` | `Peter called` | `Reuben /%/ Günther called`: Additional separators stay literal by design. No double swapping. |
+| Missing replacement  | `Peter /%/` | `Peter called` | `█████ called`: A missing replacement is treated like a plain entry. Like any plain entry, it has no inverse. |
 
 ## Modifiers
 
 ### Reverse mode
 
-### Reverse mode
-
 > [!NOTE]
-> Reverse mode only affects `/%/` replacements; plain redacted words have no inverse. If two entries map to the same replacement word, the last pair wins, hence choose unique replacements.
+> * Reverse mode only affects `/%/` replacements
+> * Plain redacted words have no inverse, information is lost.
+> * If two entries map to the same replacement word, the last pair wins, hence choose unique replacements.
 
 Swaps targets and replacements: `Peter /%/ Reuben` turns every "Reuben" in the text back into "Peter". Plain entries without `/%/` are ignored in reverse mode.
 
@@ -97,8 +99,8 @@ All patterns and replacements stay in your browser: nothing is stored, logged, o
 
 # Dependencies
 
-The entity redactors mostly rely on the JS modules `compromise` and `compromise-dates`.
-Fixed versions are pinned in `package-lock.json` and vendored locally under `/vendor`.
+The entity redactors rely on the JS modules `compromise` and `compromise-dates`, except phone numbers are detected by a local regex instead.
+Fixed versions are pinned in `package-lock.json` and vendored locally under `vendor/`.
 See `vendor/MANIFEST.md` for exact versions and sources.
 
 **Dependabot** tracks upstream releases and opens a PR when a newer version is
@@ -107,7 +109,7 @@ available. Vendor updates are generated by `scripts/vendor-audit.sh`.
 **Reason**: Instead of loading NLP libraries from a public CDN at runtime, the
 vendor pinned builds of compromise and compromise-dates are stored in `vendor/`.
 
-> Check for vulnerabilities on [socket.dev](socket.dev) to be safe.
+> Check for vulnerabilities on [socket.dev](https://socket.dev) to be safe.
 
 ## Updating vendored libraries
 
