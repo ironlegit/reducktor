@@ -35,8 +35,8 @@
     >
       <span aria-hidden="true">🦆🦆🦆🦆🦆🦆</span>
       <p>
-        ⚠️ This page isn't optimized for mobile yet... Visit on a desktop
-        browser for the full experience.
+        ⚠️ This app is designed for desktop screens and might feel cramped...
+        Visit on a desktop browser for the full experience.
       </p>
       <button id="mobileDismissBtn" class="mobile-dismiss-btn">
         Continue anyway
@@ -151,6 +151,14 @@
             <button class="redact-btn" id="redactBtn">Redact Custom</button>
             <button
               class="redact-btn"
+              id="ignoreCaseBtn"
+              aria-pressed="false"
+              data-tooltip="Ignore case of custom patterns."
+            >
+              Ignore Case: off
+            </button>
+            <button
+              class="redact-btn"
               id="reverseBtn"
               aria-pressed="false"
               data-tooltip="Reverses the order of the redaction pattern."
@@ -222,7 +230,7 @@
         <h2 class="panel-title">Redaction Parameters</h2>
 
         <div class="panel-section">
-          <p class="section-label">Redaction Placeholder</p>
+          <h3 class="section-label">Redaction Placeholder</h3>
           <div class="pill-group" id="placeholderMode">
             <input
               type="radio"

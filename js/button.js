@@ -117,26 +117,56 @@ function getPlaceholder(type) {
   }
 }
 
-// REDACT + REVERSE BUTTONS
-let reversed = false;
-const reverseBtn = document.getElementById("reverseBtn");
-
-document.getElementById("redactBtn").addEventListener("click", () => {
-  redactText(reversed).catch((err) => {
-    // Reaching the clipboard can fail due to permission denied, tab unfocused
-    console.error("redaction failed:", err && err.name, err && err.message);
-  });
-});
-
-reverseBtn.addEventListener("click", () => {
-  reversed = !reversed;
-  reverseBtn.setAttribute("aria-pressed", String(reversed));
-  reverseBtn.textContent = reversed ? "Reverse: on" : "Reverse: off";
-});
-
 // EVENT WIRING
 // CSP does not allow inline handlers (onclick/onchange)
 // Every interactive element is wired by its id
+
+// INTERCEPT PASTE AND USE PLAIN-TEXT ONLY (CP STYLE NOT ALLOWED)
+const inputPane = document.getElementById("clipboardIn");
+
+function insertPlainText(e) {
+  e.preventDefault(); // prevent styled txt to enter DOM
+  const text = e.clipboardData.getData("text/plain");
+  if (text) document.execCommand("insertText", false, text);
+}
+
+inputPane.addEventListener("paste", insertPlainText);
+inputPane.addEventListener("drop", insertPlainText);
+
+// CUSTOM REDACTION BUTTONS
+
+// REVERSE and IGNORE-CASE BUTTON (ON/OFF LOGIC)
+function bindToggle(btn, onText, offText) {
+  let on = false;
+  btn.setAttribute("aria-pressed", "false");
+  btn.addEventListener("click", () => {
+    on = !on;
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = on ? onText : offText;
+  });
+  return () => on;
+}
+
+const isReversed = bindToggle(
+  document.getElementById("reverseBtn"),
+  "Reverse: on",
+  "Reverse: off",
+);
+
+const isIgnoreCase = bindToggle(
+  document.getElementById("ignoreCaseBtn"),
+  "Ignore case: on",
+  "Ignore case: off",
+);
+
+document.getElementById("redactBtn").addEventListener("click", () => {
+  redactText({ reversed: isReversed(), ignoreCase: isIgnoreCase() }).catch(
+    (err) =>
+      console.error("redaction failed:", err && err.name, err && err.message),
+  );
+});
+
+//  SIDEPANEL AND DARKMODE
 document.getElementById("sidebar-btn").addEventListener("click", togglePanel);
 document.getElementById("panelBackdrop").addEventListener("click", togglePanel);
 document.getElementById("panelCloseBtn").addEventListener("click", togglePanel);
@@ -156,7 +186,18 @@ document
   .getElementById("copyBtn")
   .addEventListener("click", copyClipboardContent);
 
-// Thematic NLP redactors
+// DEMO BUTTON
+document.getElementById("demoBtn").addEventListener("click", () => {
+  document.getElementById("clipboardIn").innerText = DEMO_TEXT;
+  document.getElementById("redactPatterns").innerText = DEMO_PATTERNS;
+});
+
+// REDACTION RADIO PILL FOR PLACEHOLDER
+document
+  .getElementById("placeholderMode")
+  .addEventListener("change", toggleRedactionPlaceholder);
+
+// NLP REDACTORS
 document
   .getElementById("redact-orgs-btn")
   .addEventListener("click", redactOrgs);
@@ -175,11 +216,6 @@ document
 document
   .getElementById("redact-places-btn")
   .addEventListener("click", redactPlaces);
-
-// Redaction placeholder (Block / Labelled) radio pills
-document
-  .getElementById("placeholderMode")
-  .addEventListener("change", toggleRedactionPlaceholder);
 
 // Mobile Popup
 document.getElementById("mobileDismissBtn").addEventListener("click", () => {
