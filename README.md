@@ -4,10 +4,11 @@
 
 <p align="center">
   <a href="https://github.com/ironlegit/reducktor/tags"><img alt="Version" src="https://img.shields.io/github/v/tag/ironlegit/reducktor?filter=v*"></a>
-  <a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Quality Gate Status" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=alert_status"></a>
-  <a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Maintainability Rating" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=sqale_rating"></a>
-  <a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Security Rating" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=security_rating"></a>
-  <a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Bugs" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=bugs"></a>
+<a href="https://github.com/ironlegit/reducktor/actions/workflows/vendor-audit.yml"><img alt="Vendor audit" src="https://github.com/ironlegit/reducktor/actions/workflows/vendor-audit.yml/badge.svg"></a>
+<a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Quality Gate Status" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=alert_status"></a>
+<a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Maintainability Rating" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=sqale_rating"></a>
+<a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Security Rating" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=security_rating"></a>
+<a href="https://sonarcloud.io/dashboard?id=ironlegit_reducktor"><img alt="Bugs" src="https://sonarcloud.io/api/project_badges/measure?project=ironlegit_reducktor&metric=bugs"></a>
 </p>
 
 **Re🦆tor** is a small privacy-first web-app that scrubs sensitive information from text before you share it.
