@@ -22,13 +22,15 @@ jobs:
   vendor-audit:
     runs-on: ubuntu-latest
     steps:
+      # GitHub-official action: clones this repo into the runner's workspace
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
+      # GitHub-official action: installs the Node.js version below and puts it on PATH
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Reinstall from lockfile, regenerate vendor/, grep for exfil sinks
         run: bash scripts/vendor-audit.sh

@@ -1,31 +1,53 @@
 // HELPER FUNCTIONS
 function flushOutput() {
-  document.getElementById("clipboardOut").textContent = "";
+  document.getElementById("clipboardOut").value = "";
+}
+function flushInput() {
+  document.getElementById("clipboardIn").value = "";
+}
+function flushPattern() {
+  document.getElementById("redactPatterns").value = "";
 }
 
 // REDACTION FUNCTIONS
 
+const MAX_TEXT_BYTES = 500_000;
+
 // DOM Wrapper - Gets text and applies redaction function
 async function redactTxtDOM(redactFunc, replacement = "█████") {
   const inEl = document.getElementById("clipboardIn");
+  const outEl = document.getElementById("clipboardOut");
+  const source = outEl.value.trim() ? outEl : inEl;
+
+  const text = source.value;
+  if (new Blob([text]).size > MAX_TEXT_BYTES) {
+    alert(`Text exceeds the ${MAX_TEXT_BYTES / 1000} KB limit.`);
+    return;
+  }
 
   // Feels more natural
-  if (inEl.innerText.trim() === "") {
+  if (inEl.value.trim() === "") {
     flushOutput();
   }
 
-  const outEl = document.getElementById("clipboardOut");
-
   // Apply redaction on output if non-empty
-  const source = outEl.innerText.trim() ? outEl : inEl;
-  outEl.innerText = redactFunc(source.innerText, replacement);
-  switchToOut();
+  outEl.value = redactFunc(source.value, replacement);
 }
 
 // Custom entity level function
 // NOTE: To debug Compromise tokens use console.log(JSON.stringify(nlp(txt).places().json(), null, 2));
-async function redactOrgs() {
-  redactTxtDOM((txt) => {
+
+async function runRedactor(transform) {
+  try {
+    await redactTxtDOM(transform);
+  } catch (err) {
+    // clipboard read can reject (permission denied, tab unfocused)
+    console.error("redaction failed");
+  }
+}
+
+function redactOrgs() {
+  void runRedactor((txt) => {
     return nlp(txt)
       .organizations()
       .replaceWith(getPlaceholder("org"))
@@ -34,29 +56,29 @@ async function redactOrgs() {
   });
 }
 
-async function redactNames() {
-  redactTxtDOM((txt) => {
+function redactNames() {
+  void runRedactor((txt) => {
     return nlp(txt).people().replaceWith(getPlaceholder("name")).all().text();
   });
 }
 
-async function redactEmails() {
-  redactTxtDOM((txt) => {
+function redactEmails() {
+  void runRedactor((txt) => {
     return nlp(txt).emails().replaceWith(getPlaceholder("email")).all().text();
   });
 }
 
-async function redactPlaces() {
-  redactTxtDOM((txt) => {
+function redactPlaces() {
+  void runRedactor((txt) => {
     return nlp(txt).places().replaceWith(getPlaceholder("place")).all().text();
   });
 }
 
 // Comrpomise fails for international formats
-async function redactPhones() {
+function redactPhones() {
   const phoneRegex =
-    /(?<!\S)(?:\+?(\d{1,4}))?[-. (]*(\d{2,3})[-. )]*(\d{3})[-. ]*(\d{3,4})(?: *x(\d+))?/g;
-  redactTxtDOM((txt) => replacePattern(txt, phoneRegex));
+    /(?<!\S)(?:\+\d{1,4})?[-. (]{0,3}\d{2,3}[-. )]{0,3}\d{3}[-. ]{0,3}\d{3,4}(?: *x\d+)?(?!\d)/g;
+  void runRedactor((txt) => replacePattern(txt, phoneRegex));
 }
 
 // Strategy: Regex-based patterns for phone numbers
@@ -69,7 +91,7 @@ function replacePattern(txt, regex, replacement = "█████") {
 nlp.plugin(compromiseDates);
 // TODO: Exclude weekdays option?
 async function redactDates() {
-  redactTxtDOM((txt) => {
+  void runRedactor((txt) => {
     // Avoid redacting prepositions and weekedays and the like
     const exclusionList = ["Preposition", "Determiner", "Ordinal", "Noun"];
     const dates = nlp(txt).dates().json();
@@ -165,11 +187,6 @@ function parsePatternLines(rawLines) {
 
 // Build map of all the plain and paired patterns
 // Cave: Paired patterns take precendence over plain ones!
-// Example:
-// Peter /%/ Reuben
-// Peter
-//
-// The plain pattern is ignored, Peter is replaced by Reuben.
 function buildPatternMap(rawLines, reversed) {
   const { pairs, plain } = parsePatternLines(rawLines);
   const map = new Map();
@@ -196,7 +213,9 @@ function buildPatternMap(rawLines, reversed) {
 
 // Build Regex pattern
 // Note: Requires lookbehind (all modern browsers, Safari 16.4+).
-function buildRedactionRegex(targets) {
+function buildRedactionRegex(targets, { ignoreCase = false } = {}) {
+  const flags = ignoreCase ? "giu" : "gu";
+
   const alternation = [...targets]
     // Longest-first so "Peterson" wins over "Peter".
     .sort((a, b) => b.length - a.length)
@@ -205,16 +224,25 @@ function buildRedactionRegex(targets) {
     .join("|");
 
   // Note: Unicode-aware boundaries also matches "Peter!" or "#Peter", but not "1Peter" or "aPeter"
-  return new RegExp(
-    `(?<![\\p{L}\\p{N}_])(?:${alternation})(?![\\p{L}\\p{N}_])`,
-    "gu",
-  );
+  try {
+    return new RegExp(
+      `(?<![\\p{L}\\p{N}])(?:${alternation})(?![\\p{L}\\p{N}])`,
+      flags,
+    );
+  } catch {
+    return null;
+  }
 }
 
-function applyPatterns(txt, patternMap, defaultReplacement) {
+function applyPatterns(
+  txt,
+  patternMap,
+  defaultReplacement,
+  { ignoreCase = false } = {},
+) {
   if (patternMap.size === 0) return txt;
 
-  const regex = buildRedactionRegex(patternMap.keys());
+  const regex = buildRedactionRegex(patternMap.keys(), { ignoreCase });
 
   // Function replacer: prevents "$&"/"$1" substitution in replacement
   // strings, and a single pass guarantees replacements are never
@@ -227,17 +255,19 @@ function applyPatterns(txt, patternMap, defaultReplacement) {
   );
 }
 
-function redactText(reversed = false) {
+async function redactText({ reversed = false, ignoreCase = false } = {}) {
   const el = document.getElementById("redactPatterns");
-  const patterns = buildPatternMap(el.innerText.split("\n"), reversed);
+  const patterns = buildPatternMap(el.value.split("\n"), reversed);
 
   try {
     if (patterns.size === 0) {
       alert("Please enter patterns to redact.");
       return;
     }
-    redactTxtDOM((txt) =>
-      applyPatterns(txt, patterns, getPlaceholder("custom")),
+    await redactTxtDOM((txt) =>
+      applyPatterns(txt, patterns, getPlaceholder("custom"), {
+        ignoreCase,
+      }),
     );
   } finally {
     // drop all pattern references after redaction
@@ -247,22 +277,19 @@ function redactText(reversed = false) {
 
 // Demo mode
 
-const DEMO_TEXT = `My name is Peter from Sweden and I am getting this error message:
+const DEMO_TEXT = `My name is Doug Rattmann from Sweden and I am getting this error message:
 [2026-10-15 14:32:45] INFO: Initializing payment service
-[2026-10-15 14:32:46] DEBUG: Connecting to CashMoney API with key: cm_live_51HyJ4K2eZvX5NM7dj10w7X2AzAVUPm9SoL0HuVDDgJo182fA99umP9qR0sTu1vW
+[2026-10-15 14:32:46] DEBUG: Connecting to CryptoScam API with key: cs_live_51HyJ4K2eZvX5NM7dj10w7X2AzAVUPm9SoL0HuV99umP9qR0sTu1vW
 [2026-10-15 14:32:47] INFO: Authentication successful
-[2026-10-15 14:32:48] ERROR: Failed to process payment. Response: {"error": "Invalid card", "api_key_used": "cm_live_51HyJ4K2eZvX5NM7dj10w7X2AzAVUPm9SoL0HuVDDgJo182fA99umP9qR0sTu1vW"}
+[2026-10-15 14:32:48] ERROR: Failed to process payment. Response: {"error": "Invalid card", "api_key_used": "cs_live_51HyJ4K2eZvX5NM7dj10w7X2AzAVUPm9SoL0HuV99umP9qR0sTu1vW"}
 
 
-My username is peter@cashmoney.com by the way.
+My username is doug@umbrella-corp.com by the way.
+
+I work for Umbrella Corp. You can contact me on +1 (333) 444 1234.
 `;
 
 const DEMO_PATTERNS =
-  "Peter /%/ Reuben" +
+  "Doug Rattmann /%/ John Doe" +
   "\n" +
-  "cm_live_51HyJ4K2eZvX5NM7dj10w7X2AzAVUPm9SoL0HuVDDgJo182fA99umP9qR0sTu1vW";
-
-document.getElementById("demoBtn").addEventListener("click", () => {
-  document.getElementById("clipboardIn").innerText = DEMO_TEXT;
-  document.getElementById("redactPatterns").innerText = DEMO_PATTERNS;
-});
+  "cs_live_51HyJ4K2eZvX5NM7dj10w7X2AzAVUPm9SoL0HuV99umP9qR0sTu1vW";

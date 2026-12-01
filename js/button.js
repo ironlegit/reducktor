@@ -1,73 +1,91 @@
 // TOGGLE DARK MODE FUNCTION
 function toggleDarkMode() {
-  // Trigger the CSS rules that change colors for dark mode
-  document.body.classList.toggle("dark-mode");
-
-  // Get the toggle button element
-  const button = document.querySelector("#darkmode-btn");
-
-  // Update button text based on current mode
-  button.innerHTML = document.body.classList.contains("dark-mode")
-    ? '<i class="fa-solid fa-sun"></i>'
-    : '<i class="fa-solid fa-moon"></i>';
+  const isDark = document.body.classList.toggle("dark-mode");
+  document
+    .getElementById("darkmode-btn")
+    .setAttribute("aria-pressed", String(isDark));
 }
 
 // TOGGLE SIDE PANEL
 function togglePanel() {
   const panel = document.querySelector(".side-panel");
   const backdrop = document.querySelector(".panel-backdrop");
+  const sidebarBtn = document.getElementById("sidebar-btn");
   const isOpening = !panel.classList.contains("active");
 
   panel.classList.toggle("active");
   backdrop.classList.toggle("active");
+  panel.inert = !isOpening;
+  sidebarBtn.setAttribute("aria-expanded", String(isOpening));
 
   if (isOpening) {
     panel.querySelector(".close-btn").focus();
-    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("keydown", onPanelKeydown);
   } else {
-    document.removeEventListener("keydown", closeOnEscape);
+    document.removeEventListener("keydown", onPanelKeydown);
+    sidebarBtn.focus();
   }
 }
 
-function closeOnEscape(e) {
-  if (e.key === "Escape") togglePanel();
-}
+function onPanelKeydown(e) {
+  if (e.key === "Escape") {
+    togglePanel();
+    return;
+  }
+  if (e.key !== "Tab") return;
 
-// CLIPBOARD TOGGLE IN / OUT
-function switchToOut() {
-  document.getElementById("clipboardIn").style.display = "none";
-  document.getElementById("clipboardOut").style.display = "block";
-  document.getElementById("tabIn").classList.remove("active");
-  document.getElementById("tabOut").classList.add("active");
-}
+  const panel = document.querySelector(".side-panel");
+  const focusables = [
+    ...panel.querySelectorAll("button, input, [href], [tabindex]"),
+  ];
+  if (focusables.length === 0) return;
 
-function switchToIn() {
-  document.getElementById("clipboardIn").style.display = "block";
-  document.getElementById("clipboardOut").style.display = "none";
-  document.getElementById("tabOut").classList.remove("active");
-  document.getElementById("tabIn").classList.add("active");
+  e.preventDefault();
+  const idx = focusables.indexOf(document.activeElement);
+  let next;
+
+  if (e.shiftKey) {
+    next = idx <= 0 ? focusables.length - 1 : idx - 1;
+  } else {
+    next = idx === focusables.length - 1 || idx === -1 ? 0 : idx + 1;
+  }
+  focusables[next].focus();
 }
 
 // Flush button
+function showFeedback(btn) {
+  btn.classList.add("is-done");
+  setTimeout(() => btn.classList.remove("is-done"), 1000);
+}
+
 // TODO: Make a little animation so that its clear something happened!
 async function flushButtonAction() {
   const btn = document.getElementById("flushBtn");
-  btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+  showFeedback(btn);
   flushOutput();
-  switchToIn();
-  setTimeout(() => (btn.innerHTML = '<i class="fas fa-trash-can"></i>'), 1500);
+}
+
+async function flushAllButtonAction() {
+  const btn = document.getElementById("flushAllBtn");
+  showFeedback(btn);
+  flushOutput();
+  flushInput();
+}
+
+async function flushPatternButtonAction() {
+  const btn = document.getElementById("flushPatternBtn");
+  showFeedback(btn);
+  flushPattern();
 }
 
 // COPY-PASTE BUTTON
 async function copyClipboardContent() {
-  const content = document.getElementById("clipboardOut").innerText;
-
+  const content = document.getElementById("clipboardOut").value;
   await navigator.clipboard.writeText(content);
 
   // Visual feedback
   const btn = document.getElementById("copyBtn");
-  btn.innerHTML = '<i class="fa-solid fa-check"></i>';
-  setTimeout(() => (btn.innerHTML = '<i class="fa-solid fa-copy"></i>'), 1500);
+  showFeedback(btn);
 }
 
 // REDACTION PLACEHOLDER TOGGLE LOGIC
@@ -99,39 +117,78 @@ function getPlaceholder(type) {
   }
 }
 
-// REDACT + REVERSE BUTTONS
-let reversed = false;
-const reverseBtn = document.getElementById("reverseBtn");
-
-document.getElementById("redactBtn").addEventListener("click", () => {
-  redactText(reversed);
-});
-
-reverseBtn.addEventListener("click", () => {
-  reversed = !reversed;
-  reverseBtn.setAttribute("aria-pressed", String(reversed));
-  reverseBtn.textContent = reversed ? "Reverse: on" : "Reverse: off";
-});
-
 // EVENT WIRING
 // CSP does not allow inline handlers (onclick/onchange)
 // Every interactive element is wired by its id
+
+// INTERCEPT PASTE AND USE PLAIN-TEXT ONLY (CP STYLE NOT ALLOWED)
+const inputPane = document.getElementById("clipboardIn");
+
+// CUSTOM REDACTION BUTTONS
+
+// REVERSE and IGNORE-CASE BUTTON (ON/OFF LOGIC)
+function bindToggle(btn, onText, offText) {
+  let on = false;
+  btn.setAttribute("aria-pressed", "false");
+  btn.addEventListener("click", () => {
+    on = !on;
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = on ? onText : offText;
+  });
+  return () => on;
+}
+
+const isReversed = bindToggle(
+  document.getElementById("reverseBtn"),
+  "Reverse: on",
+  "Reverse: off",
+);
+
+const isIgnoreCase = bindToggle(
+  document.getElementById("ignoreCaseBtn"),
+  "Ignore case: on",
+  "Ignore case: off",
+);
+
+document.getElementById("redactBtn").addEventListener("click", () => {
+  redactText({ reversed: isReversed(), ignoreCase: isIgnoreCase() }).catch(
+    (err) =>
+      console.error("redaction failed:", err && err.name, err && err.message),
+  );
+});
+
+//  SIDEPANEL AND DARKMODE
 document.getElementById("sidebar-btn").addEventListener("click", togglePanel);
 document.getElementById("panelBackdrop").addEventListener("click", togglePanel);
 document.getElementById("panelCloseBtn").addEventListener("click", togglePanel);
 document
   .getElementById("darkmode-btn")
   .addEventListener("click", toggleDarkMode);
-document.getElementById("tabIn").addEventListener("click", switchToIn);
-document.getElementById("tabOut").addEventListener("click", switchToOut);
 document
   .getElementById("flushBtn")
   .addEventListener("click", flushButtonAction);
 document
+  .getElementById("flushAllBtn")
+  .addEventListener("click", flushAllButtonAction);
+document
+  .getElementById("flushPatternBtn")
+  .addEventListener("click", flushPatternButtonAction);
+document
   .getElementById("copyBtn")
   .addEventListener("click", copyClipboardContent);
 
-// Thematic NLP redactors
+// DEMO BUTTON
+document.getElementById("demoBtn").addEventListener("click", () => {
+  document.getElementById("clipboardIn").value = DEMO_TEXT;
+  document.getElementById("redactPatterns").value = DEMO_PATTERNS;
+});
+
+// REDACTION RADIO PILL FOR PLACEHOLDER
+document
+  .getElementById("placeholderMode")
+  .addEventListener("change", toggleRedactionPlaceholder);
+
+// NLP REDACTORS
 document
   .getElementById("redact-orgs-btn")
   .addEventListener("click", redactOrgs);
@@ -151,7 +208,8 @@ document
   .getElementById("redact-places-btn")
   .addEventListener("click", redactPlaces);
 
-// Redaction placeholder (Block / Labelled) radio pills
-document
-  .getElementById("placeholderMode")
-  .addEventListener("change", toggleRedactionPlaceholder);
+// Mobile Popup
+document.getElementById("mobileDismissBtn").addEventListener("click", () => {
+  document.body.classList.add("mobile-dismissed");
+  document.getElementById("clipboardIn").focus();
+});
