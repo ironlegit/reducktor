@@ -5,15 +5,14 @@ function flushOutput() {
 function flushInput() {
   document.getElementById("clipboardIn").value = "";
 }
-function flushPattern() {
-  document.getElementById("redactPatterns").value = "";
+function flushCustomWords() {
+  document.getElementById("redactCustomWords").value = "";
 }
 
 // REDACTION FUNCTIONS
-
 const MAX_TEXT_BYTES = 500_000;
 
-// DOM Wrapper - Gets text and applies redaction function
+// DOM Wrapper: Gets text and applies redaction function
 async function redactTxtDOM(redactFunc, replacement = "█████") {
   const inEl = document.getElementById("clipboardIn");
   const outEl = document.getElementById("clipboardOut");
@@ -25,7 +24,7 @@ async function redactTxtDOM(redactFunc, replacement = "█████") {
     return;
   }
 
-  // Feels more natural
+  // Auto flush output when input empty
   if (inEl.value.trim() === "") {
     flushOutput();
   }
@@ -46,6 +45,7 @@ async function runRedactor(transform) {
   }
 }
 
+// Stragegy: Use Compromise NLP or simple Regex for pre-defined categories
 function redactOrgs() {
   void runRedactor((txt) => {
     return nlp(txt)
@@ -74,7 +74,7 @@ function redactPlaces() {
   });
 }
 
-// Comrpomise fails for international formats
+// Comrpomise doesn't handle international formats well atm
 function redactPhones() {
   const phoneRegex =
     /(?<!\S)(?:\+\d{1,4})?[-. (]{0,3}\d{2,3}[-. )]{0,3}\d{3}[-. ]{0,3}\d{3,4}(?: *x\d+)?(?!\d)/g;
@@ -86,13 +86,12 @@ function replacePattern(txt, regex, replacement = "█████") {
   return txt.replace(regex, replacement);
 }
 
-// Handling dates with compromise date (distinct logic)
+// Handling dates with compromise date
 
 nlp.plugin(compromiseDates);
-// TODO: Exclude weekdays option?
 async function redactDates() {
   void runRedactor((txt) => {
-    // Avoid redacting prepositions and weekedays and the like
+    // Avoid redacting prepositions (e.g. after) and weekdays and month names
     const exclusionList = ["Preposition", "Determiner", "Ordinal", "Noun"];
     const dates = nlp(txt).dates().json();
     const filteredTerms = [];
@@ -118,21 +117,8 @@ async function redactDates() {
 
 // Strategy: Use regex with word boundaries for custom words
 /*
- * Custom word redaction — pattern engine (drop-in replacement for
+ * Custom word redaction:  pattern engine (drop-in replacement for
  * replaceWords() + redactText()).
- *
- * Syntax (one pattern per line):
- *   Peter /%/ Ruben   → "Peter" is replaced by "Ruben"
- *   Peter/%/Ruben     → same (whitespace around /%/ is optional)
- *   Peter/%/          → degrades to a plain redaction (default placeholder)
- *   Username          → redacted with the default placeholder
- *
- * Reverse mode swaps targets and replacements ("Ruben" becomes "Peter").
- * Plain patterns are ignored in reverse mode (no inverse exists).
- * If two pairs share a replacement word, the LAST pair wins (see README).
- *
- * Privacy: patterns and replacements stay in memory only.
- * No persistence, no network, no logging of pattern content.
  */
 
 // Size cap to reduce attack surface
@@ -168,9 +154,8 @@ function parsePatternLines(rawLines) {
       continue;
     }
 
-    // Note: Everything after the FIRST separator is the replacement
+    // Everything after the 1st separator is the replacement
     // Any additional separators stay literal to keep behavior stays predictable
-    // Example: "a/%/b/%/c" on "a" yields "b/%/c", no double swapping
     const [target, ...rest] = line.split(RP_SEPARATOR);
     const replacement = rest.join(RP_SEPARATOR_LITERAL).trim();
 
@@ -178,7 +163,6 @@ function parsePatternLines(rawLines) {
       pairs.push([target, replacement]);
     } else if (target) {
       // Handle patterns with a replacement seperator but not replacement
-      // Example: "Peter/%/": no inverse, redact normally
       plain.add(target);
     }
   }
@@ -186,13 +170,11 @@ function parsePatternLines(rawLines) {
 }
 
 // Build map of all the plain and paired patterns
-// Cave: Paired patterns take precendence over plain ones!
 function buildPatternMap(rawLines, reversed) {
   const { pairs, plain } = parsePatternLines(rawLines);
   const map = new Map();
 
   // Reverse order of the pairs when reverse is on
-  // Note: Plain patterns are never reversed, information is destroyed.
   if (reversed) {
     // Plain patterns have no inverse and are ignored
     // Edge case: duplicate replacement words are ambiguous; last pair wins.
@@ -223,7 +205,7 @@ function buildRedactionRegex(targets, { ignoreCase = false } = {}) {
     .map(escapeRegexMeta)
     .join("|");
 
-  // Note: Unicode-aware boundaries also matches "Peter!" or "#Peter", but not "1Peter" or "aPeter"
+  // Note: Unicode-aware boundaries also matches "Peter!" or "#Peter"
   try {
     return new RegExp(
       `(?<![\\p{L}\\p{N}])(?:${alternation})(?![\\p{L}\\p{N}])`,
@@ -244,10 +226,8 @@ function applyPatterns(
 
   const regex = buildRedactionRegex(patternMap.keys(), { ignoreCase });
 
-  // Function replacer: prevents "$&"/"$1" substitution in replacement
-  // strings, and a single pass guarantees replacements are never
-  // re-processed by other patterns.
-
+  // Function replacer: "$&" or "$1" are inserted verbatim and not treated as match references
+  // single pass guarantees replacements are never re-processed by other patterns.
   // Coalescing is used to handle pairs (LHS) or plain (RHS)
   return txt.replace(
     regex,
@@ -256,7 +236,7 @@ function applyPatterns(
 }
 
 async function redactText({ reversed = false, ignoreCase = false } = {}) {
-  const el = document.getElementById("redactPatterns");
+  const el = document.getElementById("redactCustomWords");
   const patterns = buildPatternMap(el.value.split("\n"), reversed);
 
   try {
