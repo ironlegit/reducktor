@@ -6,7 +6,7 @@ function applyTheme(isDark) {
     .setAttribute("aria-pressed", String(isDark));
 }
 
-applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
+applyTheme(false);
 
 function togglePanel() {
   const panel = document.querySelector(".side-panel");
