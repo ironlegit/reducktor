@@ -1,5 +1,5 @@
 /* ============================================================
-   1. BODY
+   BODY
    ============================================================ */
 
 /* Universal box-sizing reset: every element gets border-box sizing */
@@ -10,7 +10,7 @@
 }
 
 body {
-  padding: 20px 4vw; /* Space around the edges of the page */
+  padding: 20px 4vw;
   background: var(--gradient-light);
   height: 100vh; /* Fill the screen height */
   margin: 0;
@@ -37,7 +37,7 @@ body.dark-mode {
 }
 
 /* ============================================================
-   2. HEADER
+   HEADER
    ============================================================ */
 
 .svg-container {
@@ -61,12 +61,12 @@ h4 {
   font-variant: small-caps;
   letter-spacing: 14px;
   color: var(--theme-color);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Subtle depth */
-  transition: color 0.3s ease; /* Smooth theme transition */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  transition: color 0.3s ease;
 }
 
 /* ============================================================
-   3. FOOTER
+   FOOTER
    ============================================================ */
 
 .footer {
@@ -88,7 +88,7 @@ body.dark-mode .footer {
   color: var(--footer-color-dark);
 }
 
-/* Footer text toggle: light/dark captions swap with the theme */
+/* light/dark captions swap with the theme */
 .footer-dark {
   display: none;
 }
@@ -111,7 +111,7 @@ body.dark-mode .footer-dark {
 }
 
 /* ============================================================
-   4. MOBILE VIEWPORT
+   MOBILE VIEWPORT
    ============================================================ */
 
 /* Make page scrollable on narrow screen */
