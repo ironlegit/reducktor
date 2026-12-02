@@ -16,24 +16,9 @@ body {
   margin: 0;
   overflow: hidden; /* No page scrolling: panes scroll internally */
   font-family: var(--font-mono);
-  color: var(--theme-color);
+  color: var(--color-text);
   display: flex;
   flex-direction: column; /* Stack: header → panes → footer */
-  transition: background 0.5s ease; /* Smooth theme transition */
-}
-
-/* Dark mode colors */
-body.dark-mode {
-  --theme-color: var(--theme-color-dark);
-  --clipboard-bg: var(--clipboard-bg-dark);
-  --clipboard-bg-readonly: rgba(30, 30, 40, 0.4);
-  --clipboard-bg-out: var(--clipboard-bg-dark-out);
-  --shadow-color: rgba(0, 0, 0, 0.3);
-  --border-color: #444;
-  background: var(--gradient-dark);
-  color: var(--theme-color);
-  --scrollbar-thumb: #7e72d9;
-  --scrollbar-thumb-hover: #c97d91;
 }
 
 /* ============================================================
@@ -60,7 +45,7 @@ h4 {
   font-size: 16px;
   font-variant: small-caps;
   letter-spacing: 14px;
-  color: var(--theme-color);
+  color: var(--color-text);
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
   transition: color 0.3s ease;
 }
@@ -79,13 +64,9 @@ h4 {
   margin-top: auto; /* Push to the bottom of the body column */
   width: 100%;
   color: var(--footer-color);
-  font-family: "Consolas", monospace;
+  font-family: var(--font-footer);
   font-size: 10px;
   transition: color 0.3s ease;
-}
-
-body.dark-mode .footer {
-  color: var(--footer-color-dark);
 }
 
 /* light/dark captions swap with the theme */

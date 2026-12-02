@@ -25,7 +25,7 @@
   font-size: 10px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--theme-color);
+  color: var(--color-text);
   opacity: 0.65;
   margin: 0 0 2px;
   text-align: center;
@@ -80,7 +80,7 @@
   width: 100%;
   border-radius: 8px;
   padding: 8px;
-  background-color: var(--clipboard-bg-out);
+  background-color: var(--bg-surface-outer);
   box-shadow: var(--shadow-panel);
   position: relative;
 }
@@ -105,15 +105,15 @@
   border-radius: 8px;
   font-family: var(--font-pixel);
   font-size: 10px;
-  color: var(--theme-color);
+  color: var(--color-text);
   cursor: pointer;
-  background-color: var(--clipboard-bg);
+  background-color: var(--bg-surface);
   position: relative;
 }
 
 .clipboardBtn:hover {
   transform: scale(1.05);
-  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-control-hover);
 }
 
 /* Shared clipboard field styles */
@@ -123,14 +123,14 @@
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.5;
-  background-color: var(--clipboard-bg);
-  color: var(--theme-color);
+  background-color: var(--bg-surface);
+  color: var(--color-text);
   padding: 20px;
   border-radius: 8px;
   overflow-y: auto;
   min-height: 0; /* lets the field shrink below its content height */
   outline: none;
-  transition: var(--transition-base);
+  transition: var(--transition-fast);
   box-shadow: var(--shadow-panel);
   border: none;
   resize: none;
@@ -144,7 +144,7 @@
 }
 
 #clipboardOut {
-  background-color: var(--clipboard-bg-readonly);
+  background-color: var(--bg-surface-readonly);
   box-shadow: none;
   cursor: default;
 }
@@ -158,7 +158,7 @@
 #clipboardIn::placeholder,
 #clipboardOut::placeholder,
 #redactCustomWords::placeholder {
-  color: #666;
+  color: var(--color-text-muted);
   font-style: italic;
 }
 
@@ -213,10 +213,6 @@
 .redact-btn {
   border-radius: 8px;
   padding: 10px 20px;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease,
-    box-shadow 0.15s ease;
 }
 
 .redact-btn[aria-pressed="true"] {
@@ -226,20 +222,20 @@
 
 .toggle-btn,
 .redact-btn {
-  background: var(--theme-color);
-  color: #ffffff;
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
   border: none;
   font-family: var(--font-pixel);
   font-size: 10px;
   cursor: pointer;
-  transition: var(--transition-base);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-control);
 }
 
 .toggle-btn:hover,
 .redact-btn:hover {
   transform: scale(1.05);
-  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-control-hover);
 }
 
 /* Btn Styles Dark Mode */
@@ -253,10 +249,10 @@ body.dark-mode .redact-btn {
 #darkmode-btn .icon-sun {
   display: none;
 }
-body.dark-mode #darkmode-btn .icon-sun {
+.dark-mode #darkmode-btn .icon-sun {
   display: inline-block;
 }
-body.dark-mode #darkmode-btn .icon-moon {
+.dark-mode #darkmode-btn .icon-moon {
   display: none;
 }
 
@@ -287,8 +283,8 @@ body.dark-mode #darkmode-btn .icon-moon {
   left: 50%;
   transform: translateX(-50%);
   padding: 6px 10px;
-  background: #333;
-  color: #fff;
+  background: var(--bg-tooltip);
+  color: var(--color-tooltip-text);
   border-radius: 4px;
   font-size: 8px;
   white-space: nowrap;
@@ -305,7 +301,7 @@ body.dark-mode #darkmode-btn .icon-moon {
   left: 50%;
   transform: translateX(-50%);
   border: 6px solid transparent;
-  border-top-color: #333;
+  border-top-color: var(--bg-tooltip);
   opacity: 0;
   transition: opacity 0.2s ease;
   margin-bottom: 2px;
@@ -330,8 +326,8 @@ body.dark-mode #darkmode-btn .icon-moon {
   height: 100dvh; /* dvh where supported, vh fallback first */
   overflow-y: auto;
   font-family: var(--font-mono);
-  color: var(--sidebar-text-color);
-  background: var(--sidebar-color);
+  color: var(--color-panel-text);
+  background: var(--bg-panel);
   padding: 20px;
   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
   transform: translateX(-100%);
@@ -397,7 +393,7 @@ body.dark-mode #darkmode-btn .icon-moon {
 .section-label {
   font-size: 11px;
   font-weight: 500;
-  color: var(--sidebar-text-color);
+  color: var(--color-panel-text);
   opacity: 0.65;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -425,7 +421,7 @@ body.dark-mode #darkmode-btn .icon-moon {
   border-radius: 6px;
   font-size: 13px;
   padding: 6px 12px;
-  color: var(--sidebar-text-color);
+  color: var(--color-panel-text);
   background: rgba(255, 255, 255, 0.04);
   opacity: 0.85;
   box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.04);
@@ -459,18 +455,18 @@ body.dark-mode #darkmode-btn .icon-moon {
 }
 
 /* ============================================================
-   6. ACCESSIBILITY HELPERS
+   ACCESSIBILITY HELPERS
    ============================================================ */
 
 /* outline:none above removes all focus feedback from the contenteditable
    fields; give keyboard users a visible focus indicator back. */
 #clipboardIn:focus-visible,
 #redactCustomWords:focus-visible {
-  box-shadow: 0 0 0 2px var(--theme-color);
+  box-shadow: 0 0 0 2px var(--color-text);
 }
 
 /* ============================================================
-   7. MOBILE VIEWPORT 
+   MOBILE VIEWPORT 
    ============================================================ */
 
 /* Narrow Windows/Screens: collapse the panes into stackde */
@@ -509,8 +505,8 @@ body.dark-mode #darkmode-btn .icon-moon {
   min-height: 44px;
   border: none;
   border-radius: 8px;
-  background: #f0f0f0;
-  color: #121212;
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
   font-size: 14px;
   cursor: pointer;
 }
@@ -565,13 +561,13 @@ body.dark-mode #darkmode-btn .icon-moon {
 }
 
 /* ============================================================
-   8. SCROLLBARS 
+   SCROLLBARS 
    ============================================================ */
 
 /* baseline for Firefox */
 #clipboardIn,
 #clipboardOut,
-#redactPatterns {
+#redactCustomWords {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
 }
@@ -580,34 +576,34 @@ body.dark-mode #darkmode-btn .icon-moon {
 @supports selector(::-webkit-scrollbar) {
   #clipboardIn,
   #clipboardOut,
-  #redactPatterns {
+  #redactCustomWords {
     scrollbar-width: auto;
     scrollbar-color: auto; /* reset, otherwise the rules below are ignored */
   }
 
   #clipboardIn::-webkit-scrollbar,
   #clipboardOut::-webkit-scrollbar,
-  #redactPatterns::-webkit-scrollbar {
+  #redactCustomWords::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
 
   #clipboardIn::-webkit-scrollbar-thumb,
   #clipboardOut::-webkit-scrollbar-thumb,
-  #redactPatterns::-webkit-scrollbar-thumb {
+  #redactCustomWords::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
     border-radius: 4px;
   }
 
   #clipboardIn::-webkit-scrollbar-thumb:hover,
   #clipboardOut::-webkit-scrollbar-thumb:hover,
-  #redactPatterns::-webkit-scrollbar-thumb:hover {
+  #redactCustomWords::-webkit-scrollbar-thumb:hover {
     background: var(--scrollbar-thumb-hover);
   }
 
   #clipboardIn::-webkit-scrollbar-track,
   #clipboardOut::-webkit-scrollbar-track,
-  #redactPatterns::-webkit-scrollbar-track {
+  #redactCustomWords::-webkit-scrollbar-track {
     background: transparent; /* keeps the pane's own background visible */
   }
 }

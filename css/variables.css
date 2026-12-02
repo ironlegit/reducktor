@@ -1,25 +1,72 @@
-/* CSS VARIABLES SECTION */
-/* TODO: Color definition for light and dark mode is not consistent */
 :root {
+  color-scheme: light;
+
+  /* Fonts */
   --font-mono: "Syne Mono", monospace;
   --font-pixel: "Press Start 2P", cursive;
-  --transition-base: all 0.3s ease;
-  --shadow-panel: 0 0 15px var(--shadow-color);
-  --theme-color: #18011f;
-  --theme-color-dark: #f0f0f0;
-  --clipboard-bg: rgba(242, 250, 247, 0.2);
-  --clipboard-bg-readonly: rgba(242, 250, 247, 0.2);
-  --clipboard-bg-out: rgba(242, 250, 247, 0.1);
+  --font-footer: "Consolas", monospace;
+
+  /* Motion */
+  --transition-fast:
+    background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease,
+    opacity 0.15s ease;
+
+  /* Text (light values) */
+  --color-text: #18011f;
+  --color-text-muted: #666;
+  --color-footer: rgba(0, 0, 0, 0.7);
+
+  /* Surfaces (light values) */
+  --bg-app: linear-gradient(135deg, #c97d91, #a070c0, #7e72d9);
+  --bg-surface: rgba(242, 250, 247, 0.2);
+  --bg-surface-readonly: rgba(242, 250, 247, 0.2);
+  --bg-surface-outer: rgba(242, 250, 247, 0.1);
+
+  /* Buttons (solid fill, inverse text) */
+  --color-btn-bg: #18011f;
+  --color-btn-text: #ffffff;
+
+  /* Tooltip */
+  --bg-tooltip: #333;
+  --color-tooltip-text: #fff;
+
+  /* Borders & depth */
+  --color-border: #ccc;
   --shadow-color: rgba(0, 0, 0, 0.1);
-  --border-color: #ccc; /* Border color for elements in light mode */
-  --gradient-light: linear-gradient(135deg, #c97d91, #a070c0, #7e72d9);
-  --gradient-dark: linear-gradient(135deg, #1a1a2e, #4a1f6c);
-  --clipboard-bg-dark: rgba(30, 30, 40, 0.5);
-  --clipboard-bg-dark-out: rgba(30, 30, 40, 0.3);
-  --footer-color: rgba(0, 0, 0, 0.7);
-  --footer-color-dark: rgba(255, 255, 255, 0.8);
-  --sidebar-color: rgba(39, 36, 54, 0.98);
-  --sidebar-text-color: var(--theme-color-dark);
+  --shadow-panel: 0 0 15px var(--shadow-color);
+
+  /* Scrollbars */
   --scrollbar-thumb: #a070c0;
   --scrollbar-thumb-hover: #7e72d9;
+
+  /* Same in both themes */
+  --bg-panel: rgba(39, 36, 54, 0.98);
+  --color-panel-text: #f0f0f0;
+  --shadow-control: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-control-hover: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+:root.dark-mode {
+  color-scheme: dark;
+
+  --color-text: #f0f0f0;
+  --color-text-muted: #999;
+  --color-footer: rgba(255, 255, 255, 0.8);
+
+  --bg-app: linear-gradient(135deg, #1a1a2e, #4a1f6c);
+  --bg-surface: rgba(30, 30, 40, 0.5);
+  --bg-surface-readonly: rgba(30, 30, 40, 0.4);
+  --bg-surface-outer: rgba(30, 30, 40, 0.3);
+
+  --color-btn-bg: #f0f0f0;
+  --color-btn-text: #121212;
+
+  --bg-tooltip: #f0f0f0;
+  --color-tooltip-text: #18011f;
+
+  --color-border: #444;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+
+  --scrollbar-thumb: #7e72d9;
+  --scrollbar-thumb-hover: #c97d91;
 }
