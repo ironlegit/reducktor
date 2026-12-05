@@ -1,10 +1,12 @@
 // TOGGLE BTNS TOP CORNERS
-function toggleDarkMode() {
-  const isDark = document.body.classList.toggle("dark-mode");
+function applyTheme(isDark) {
+  document.documentElement.classList.toggle("dark-mode", isDark);
   document
     .getElementById("darkmode-btn")
     .setAttribute("aria-pressed", String(isDark));
 }
+
+applyTheme(false);
 
 function togglePanel() {
   const panel = document.querySelector(".side-panel");
@@ -160,9 +162,9 @@ document.getElementById("redactBtn").addEventListener("click", () => {
 document.getElementById("sidebar-btn").addEventListener("click", togglePanel);
 document.getElementById("panelBackdrop").addEventListener("click", togglePanel);
 document.getElementById("panelCloseBtn").addEventListener("click", togglePanel);
-document
-  .getElementById("darkmode-btn")
-  .addEventListener("click", toggleDarkMode);
+document.getElementById("darkmode-btn").addEventListener("click", () => {
+  applyTheme(!document.documentElement.classList.contains("dark-mode"));
+});
 document
   .getElementById("flushBtn")
   .addEventListener("click", flushButtonAction);
