@@ -2,13 +2,17 @@
 
 Last updated: 2026-11-30
 
-**TL;DR: Re🦆tor is a browser-only web app. The text you paste, the patterns you write, and the redacted output exist only inside your browser's memory. There is no backend, no database, no analytics, so nothing is ever sent to, stored by, or visible to anyone else. Your data stays in your browser the entire time.**
+**TL;DR: Re🦆tor is a browser-only text redaction tool. The text you paste, the patterns you write, and the redacted output exist only inside your browser's memory. There is no backend, no database, no analytics, so nothing is ever sent to, stored by, or visible to anyone else. Your data stays in your browser the entire time.**
 
 This document explains exactly what the app does (and does not do) with your data. Every claim below is verifiable by you.
 
 ## Who runs this app
 
-Re🦆tor is an independent, open-source project maintained by [@ironlegit](https://github.com/ironlegit). A accessible version of this app is accessible via Github Pages, but everything can also be run locally. Questions or concerns? [Open an issue on the repository](https://github.com/ironlegit/reducktor/issues).
+Re🦆tor is an unfunded, independent project maintained by [@ironlegit](https://github.com/ironlegit).
+
+**Try it live: <https://scp.ironlegit.com>**
+
+Questions or concerns? [Open an issue on the repository](https://github.com/ironlegit/reducktor/issues).
 
 ## What is collected
 
