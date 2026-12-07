@@ -1,5 +1,7 @@
 {
   "name": "reducktor",
+  "description": "Browser text redaction tool: vanilla JS, privacy-first, no persistence.",
+  "license": "MIT",
   "private": true,
   "devDependencies": {
     "compromise": "14.21.0",
