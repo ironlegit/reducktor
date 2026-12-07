@@ -67,15 +67,10 @@ h4 {
   font-size: 10px;
 }
 
-/* light/dark captions swap with the theme */
-.footer-dark {
-  display: none;
-}
-body.dark-mode .footer-light {
-  display: none;
-}
-body.dark-mode .footer-dark {
-  display: block;
+.footer-robo::after {
+  content: var(--footer-caption);
+  font-family: var(--font-footer);
+  color: var(--color-footer);
 }
 
 .footer-github {
