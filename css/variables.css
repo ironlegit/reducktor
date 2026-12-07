@@ -39,6 +39,9 @@
   --scrollbar-thumb: #a070c0;
   --scrollbar-thumb-hover: #7e72d9;
 
+  /* Footer */
+  --footer-caption: "Powered by Robo [【•】◡【•】]";
+
   /* Same in both themes */
   --bg-panel: rgba(39, 36, 54, 0.98);
   --color-panel-text: #f0f0f0;
@@ -69,4 +72,6 @@
 
   --scrollbar-thumb: #7e72d9;
   --scrollbar-thumb-hover: #c97d91;
+
+  --footer-caption: "Powered by Robo [【-】◡【-】] zZz";
 }

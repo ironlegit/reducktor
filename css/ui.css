@@ -238,13 +238,6 @@
   box-shadow: var(--shadow-control-hover);
 }
 
-/* Btn Styles Dark Mode */
-body.dark-mode .toggle-btn,
-body.dark-mode .redact-btn {
-  background: #f0f0f0;
-  color: #121212;
-}
-
 /* Dark-mode icon flips */
 #darkmode-btn .icon-sun {
   display: none;
