@@ -242,6 +242,7 @@
 #darkmode-btn .icon-sun {
   display: none;
 }
+
 .dark-mode #darkmode-btn .icon-sun {
   display: inline-block;
 }
@@ -336,7 +337,7 @@
 .panel-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--backdrop-color);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -451,8 +452,6 @@
    ACCESSIBILITY HELPERS
    ============================================================ */
 
-/* outline:none above removes all focus feedback from the contenteditable
-   fields; give keyboard users a visible focus indicator back. */
 #clipboardIn:focus-visible,
 #redactCustomWords:focus-visible {
   box-shadow: 0 0 0 2px var(--color-text);
@@ -516,8 +515,8 @@
     justify-content: center;
     text-align: center;
     padding: 2rem;
-    background: #000000;
-    color: #f0f0f0;
+    background: var(--media-block-bg);
+    color: var(--media-block-color);
   }
 
   /* Hide everything until user dismisses mobile block */

@@ -47,6 +47,9 @@
   --color-panel-text: #f0f0f0;
   --shadow-control: 0 4px 6px rgba(0, 0, 0, 0.1);
   --shadow-control-hover: 0 6px 8px rgba(0, 0, 0, 0.2);
+  --backdrop-color: rgba(0, 0, 0, 0.4);
+  --media-block-bg: #000000;
+  --media-block-color: #f0f0f0;
 }
 
 :root.dark-mode {
