@@ -14,6 +14,7 @@ const PRECACHE_FILES = [
   "css/ui.css",
   "js/main.js",
   "js/button.js",
+  "js/sw-register.js",
   "vendor/compromise.js",
   "vendor/compromise-dates.min.js",
   "assets/favicon.svg",
@@ -28,6 +29,7 @@ const PRECACHE_FILES = [
   "assets/icons/maskable-512.png",
 ];
 
+// Builds cache
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
@@ -37,17 +39,19 @@ self.addEventListener("install", (event) => {
   );
 });
 
+// Clear stale caches
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
       .then((keys) =>
+        // Delete all caches except current one
         Promise.all(
           keys
             .filter((key) => key !== CACHE_NAME)
             .map((key) => caches.delete(key)),
         ),
       )
-      .then(() => self.clinest.claim()),
+      .then(() => self.clients.claim()),
   );
 });
