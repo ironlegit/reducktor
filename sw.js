@@ -55,3 +55,54 @@ self.addEventListener("activate", (event) => {
       .then(() => self.clients.claim()),
   );
 });
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+
+  // Guard 1: only GET. POST/PUT etc. always go to the network untouched.
+  if (request.method !== "GET") return;
+
+  // Guard 2: only same-origin.
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Navigations: serve the cached shell, refresh it in the background.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      caches.match("index.html").then((cached) => {
+        const network = fetch(request)
+          .then((response) => {
+            if (response.ok) {
+              const copy = response.clone();
+              caches
+                .open(CACHE_NAME)
+                .then((cache) => cache.put("index.html", copy));
+            }
+            return response;
+          })
+          .catch(() => cached || caches.match("./"));
+        return cached || network;
+      }),
+    );
+    return;
+  }
+
+  // Static assets: cache-first, background refresh on top.
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const network = fetch(request)
+        .then((response) => {
+          if (
+            response.ok &&
+            new URL(response.url || request.url).origin === self.location.origin
+          ) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || network;
+    }),
+  );
+});
