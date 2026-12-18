@@ -1,10 +1,11 @@
 // App-shell service worker for Reducktor
 
+// Bump when any PRECACHE_URLS changes!
 const VERSION = "1";
 const CACHE_NAME = `reducktor-v${VERSION}`;
 
 // App-shell files
-const PRECACHE_FILES = [
+const PRECACHE_URLS = [
   "./",
   "index.html",
   "manifest.webmanifest",
@@ -32,11 +33,12 @@ const PRECACHE_FILES = [
 // Builds cache
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_FILES))
-      .then(() => self.skipWaiting()),
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)),
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data === "SKIP_WAITING") self.skipWaiting();
 });
 
 // Clear stale caches
@@ -69,20 +71,24 @@ self.addEventListener("fetch", (event) => {
   // Navigations: serve the cached shell, refresh it in the background.
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match("index.html").then((cached) => {
-        const network = fetch(request)
-          .then((response) => {
-            if (response.ok) {
-              const copy = response.clone();
-              caches
-                .open(CACHE_NAME)
-                .then((cache) => cache.put("index.html", copy));
-            }
-            return response;
-          })
-          .catch(() => cached || caches.match("./"));
-        return cached || network;
-      }),
+      (async () => {
+        const cached = await caches.match("index.html");
+
+        try {
+          // fetch by URL string: a fresh Request whose redirect mode IS
+          // "follow", so a 301 from the dev server is followed normally.
+          const response = await fetch(request.url);
+          if (response.ok && response.type === "basic") {
+            const copy = response.clone();
+            const cache = await caches.open(CACHE_NAME);
+            cache.put("index.html", copy); // background refresh
+          }
+          return cached || response;
+        } catch {
+          // offline: serve the shell, or the "./" precache entry as fallback
+          return cached || (await caches.match("./"));
+        }
+      })(),
     );
     return;
   }
