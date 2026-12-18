@@ -19,12 +19,15 @@ Questions or concerns? [Open an issue on the repository](https://github.com/iron
 **Nothing.**
 
 - There are no analytics, no telemetry, no error-reporting hooks, no cookies, and no login. The app ships no code path that counts, aggregates, or reports usage. There is no server to report to.
-- The app never writes to `localStorage`, `sessionStorage`, `IndexedDB`, or cookies. Your text, your patterns, and the redacted result live only in the page's memory and vanish the moment you close or reload the tab. Reloading the app resets it to a clean state.
+- The app never writes to `localStorage`, `sessionStorage`, `IndexedDB`, or cookies. The only storage it touches is the Cache Storage API, and only for the app's own static files, never for anything you type (see "Offline support" below).
+- Your text, your patterns, and the redacted result live only in the page's memory and vanish the moment you close or reload the tab. Reloading the app resets it to a clean state.
 
 Two technical guarantees stand behind this:
 
 - The page's Content-Security-Policy contains `connect-src 'none'`: the browser refuses any scripted network request (fetch, XHR, WebSocket, beacon) the page could try to make.
 - Redaction runs entirely client-side, on NLP models served from local vendored files, so running every redactor on the most sensitive text you have sends zero bytes.
+
+**Offline support (service worker):** To make the app installable and usable offline, it registers a small service worker from the same origin. That worker caches only the app's own static files (the HTML, CSS, JavaScript, vendored NLP builds, fonts, icons, and manifest). It never reads, stores, or transmits anything you type: the text you paste, the patterns you write, and the redacted output never enter the service worker or its cache, and no cache entry is ever sent anywhere. All of its activity is same-origin. You can verify this yourself: DevTools &rarr; Application &rarr; Cache Storage lists only the app's own files, and the Network tab shows same-origin-only traffic for an entire session.
 
 > When using the publicly accessible version of Reducktor: As with any website, loading the page in the first place means your browser downloads the app's files from the static host (GitHub Pages). That request, and whatever the host's own logging policy covers, belongs to GitHub Pages, but nothing you enter into the app is part of it, because nothing you enter is ever submitted.
 
