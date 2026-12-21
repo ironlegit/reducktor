@@ -28,9 +28,10 @@ done
 
 # Hash the content of all files
 HASH=$(cat "${FILES[@]}" | sha256sum | cut -c1-16)
-URLS=$(printf '  "%s",\n' "${FILES[@]}" | sed '$ s/,$//')
+URLS=$(printf '"%s", ' "${FILES[@]}")
+URLS="[${URLS%, }]"
 
-sed -e "s/__VERSION__/$HASH/" -e "s|__PRECACHE_URLS__|[\n$URLS\n]|" \
+sed -e "s/__VERSION__/$HASH/" -e "s|__PRECACHE_URLS__|$URLS|" \
   scripts/sw.template.js >sw.js
 
 echo "sw.js generated, VERSION=$HASH"
