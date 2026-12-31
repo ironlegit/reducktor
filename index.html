@@ -7,9 +7,10 @@
                trusted-types sw-register;
                require-trusted-types-for 'script';
                script-src 'self';
+               worker-src 'self';
                style-src 'self';
                font-src 'self';
-               img-src 'self' data:;
+               img-src 'self';
                connect-src 'none';
                form-action 'none';
                base-uri 'none';
