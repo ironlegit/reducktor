@@ -3,13 +3,14 @@
 (() => {
   const SW_URL = "./sw.js";
 
-  const secureContext =
-    location.protocol === "https:" ||
-    location.hostname === "localhost" ||
-    location.hostname === "127.0.0.1";
+  // Service workers need a secure context (HTTPS or localhost).
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
 
-  // file:// and plain http: no service workers, fail silently.
-  if (!("serviceWorker" in navigator) || !secureContext) return;
+  // On localhost, register only when explicitly opted in with ?sw,
+  // so local development never fights a stale worker.
+  const isLocal =
+    location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  if (isLocal && !new URLSearchParams(location.search).has("sw")) return;
 
   let scriptURL = SW_URL;
   if ("trustedTypes" in window) {
@@ -36,6 +37,10 @@
         window.location.reload(); // reload only after the new worker is in control
       });
       setTimeout(() => window.location.reload(), 2000); // fallback if that event never fires
+    });
+
+    document.getElementById("updateLaterBtn").addEventListener("click", () => {
+      document.getElementById("updateBanner").hidden = true; // pendingWorker stays parked; next load shows it again
     });
 
     navigator.serviceWorker
@@ -72,4 +77,8 @@
     const banner = document.getElementById("updateBanner");
     if (banner && banner.hidden) banner.hidden = false; // reveal w/o focus steal
   }
+
+  const v = document.getElementById("appVersion");
+  if (v && window.REDUCKTOR_VERSION)
+    v.textContent = `v${window.REDUCKTOR_VERSION}`;
 })();
